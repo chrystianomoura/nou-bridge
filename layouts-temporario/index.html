@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Layout — Chelsea &amp; Barça</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#0c0c0e;color:#eee;font:14px -apple-system,system-ui;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid #222;flex-wrap:wrap}
+.g{display:flex;gap:3px;background:#17171a;padding:3px;border-radius:10px}
+button{background:none;border:0;color:#999;padding:7px 12px;border-radius:8px;cursor:pointer;font:inherit}
+button.on{background:#f2f2f2;color:#000}
+.sp{flex:1}
+#stage{flex:1;display:flex;align-items:center;justify-content:center;gap:36px;min-height:0;padding:20px}
+.dev{position:relative;background:#000;overflow:hidden;box-shadow:0 30px 80px #000c,0 0 0 1px #333}
+.dev iframe{border:0;transform-origin:0 0;display:block}
+#mac{border-radius:12px}
+#ios{border-radius:var(--r);outline:6px solid #1d1d20}
+#ios:after{content:"";position:absolute;top:var(--it);left:50%;transform:translateX(-50%);width:var(--iw);height:var(--ih);background:#000;border-radius:99px}
+p{padding:0 14px 12px;text-align:center;color:#666;font-size:12px}
+</style>
+<header><div class="g" id="ds" style="display:none"></div><div class="sp"></div>
+<div class="g" id="vs"><button data-v="both" class="on">Mac + iPhone</button><button data-v="mac">Só Mac</button><button data-v="ios">Só iPhone</button></div>
+<div class="g" id="ts"><button data-t="che" class="on">Chelsea</button><button data-t="bar">Barça</button></div></header>
+<div id="stage"><div class="dev" id="mac"><iframe width="1280" height="800"></iframe></div><div class="dev" id="ios"><iframe width="390" height="844"></iframe></div></div>
+<p>dados de exemplo, nada conectado</p>
+<script>
+const N=['Prime','Broadcast ★','Feed','Gramado','Ultimate','Arena'];
+let d=2,t='che',v='both';
+const $=s=>document.querySelector(s),F=[...document.querySelectorAll('iframe')];
+$('#ds').innerHTML=N.map((n,i)=>`<button data-d="${i+1}">${i+1} · ${n}</button>`).join('');
+function load(){F.forEach(f=>f.src=`d${d}.html?t=${t}`);location.hash=d;mark()}
+function mark(){document.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.d==d||b.dataset.t==t||b.dataset.v==v))}
+function fit(){const s=$('#stage'),W=s.clientWidth-40,H=s.clientHeight-40,m=$('#mac'),p=$('#ios');
+ m.style.display=v=='ios'?'none':'';p.style.display=v=='mac'?'none':'';
+ let a,b;if(v=='both'){a=Math.min((W-36)/(1280+390*.95),H/800);b=Math.min(a*.95,H/844)}else{a=Math.min(W/1280,H/800);b=Math.min(W/390,H/844,1)}
+ const z=(e,w,h,k)=>{e.style.width=w*k+'px';e.style.height=h*k+'px';e.firstElementChild.style.transform=`scale(${k})`};
+ z(m,1280,800,a);z(p,390,844,b);p.style.setProperty('--r',48*b+'px');p.style.setProperty('--it',11*b+'px');p.style.setProperty('--iw',120*b+'px');p.style.setProperty('--ih',34*b+'px')}
+document.addEventListener('click',e=>{const x=e.target.dataset;if(x.d){d=+x.d;load()}if(x.v){v=x.v;mark();fit()}if(x.t){t=x.t;mark();F.forEach(f=>f.contentWindow.postMessage({set:t},'*'))}});
+addEventListener('message',e=>{if(e.data&&e.data.team){t=e.data.team;mark();F.forEach(f=>f.contentWindow.postMessage({set:t},'*'))}});
+addEventListener('resize',fit);load();fit();
+</script></html>
