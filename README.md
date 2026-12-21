@@ -4,7 +4,7 @@ Tudo sobre o **Chelsea** e o **Barcelona** num site só.
 
 O nome junta os dois estádios, **Camp Nou** e **Stamford Bridge**. E *nou* significa "novo" em catalão, então também se lê como "ponte nova": uma ponte entre os dois times.
 
-> **Estado atual (16/12/2026):** planejamento concluído e design escolhido. Nenhum código do app foi escrito ainda.
+> **Estado atual (21/12/2026):** estrutura do app criada e protótipo desktop pronto com dados reais da ESPN e fotos oficiais. O app ainda usa dados de mentira; ligar tudo a dados reais é a próxima fase.
 
 ## Por que este projeto existe
 
@@ -47,7 +47,10 @@ Ganhou porque é **rápido de entender e funciona**: em um segundo dá para ver 
 - Tipografia [Barlow e Barlow Condensed](https://fonts.google.com/specimen/Barlow+Condensed)
 - Próximo jogo em formato de "placar de TV", com as notícias em "Últimas"
 
-Para ver o protótipo, abra `layouts-temporario/index.html` no navegador. Os dados nele são inventados.
+Para ver os protótipos:
+
+- `layouts-temporario/index.html` abre direto no navegador (Mac + iPhone, dados inventados).
+- A versão desktop com dados reais roda com `npm run dev`, em `http://localhost:5173/layouts-temporario/desktop/index.html?t=che` (troque por `?t=bar` para o Barça).
 
 ### De onde vêm os dados
 
@@ -57,8 +60,9 @@ Nenhuma API gratuita entrega tudo sozinha, então a gente cruza fontes. Cada uma
 |---|---|---|
 | Jogos, placar ao vivo, tabelas, elenco, gols, escudos | **ESPN** (API pública, não oficial) | Nos testes, cobriu as competições dos dois times, inclusive as copas, sem chave |
 | Notícias | **RSS** do Google Notícias (pt-BR), BBC e The Guardian | Gratuitos e funcionaram nos testes |
-| Fotos de jogadores e uniformes | **TheSportsDB**, **Wikimedia Commons** e cadastro manual | A ESPN quase não tem fotos de jogadores |
-| Fundação, presidente, estádio | **Wikidata** e **Wikimedia Commons** | Dados abertos |
+| Fotos de jogadores | **Páginas oficiais dos clubes** (chelseafc.com e fcbarcelona.com) | A ESPN quase não tem fotos, e nenhuma API gratuita entrega as oficiais |
+| Uniformes | Fotos de produto da Nike e da loja do Barça, cadastro manual | Muda uma vez por temporada |
+| Fundação, presidente, estádio | **Wikidata**, sites oficiais e **Wikimedia Commons** (fotos de estádio) | Dados abertos |
 | História | **Wikipedia** e sites oficiais | Disponível em português |
 | Troféus e hall da fama | **Sites oficiais dos clubes** | É a fonte de verdade, e muda pouco |
 | Reserva | **OpenFootAPI** e **football-data.org** | A ESPN não é oficial e pode mudar sem aviso |
@@ -97,7 +101,7 @@ Nenhuma API gratuita entrega tudo sozinha, então a gente cruza fontes. Cada uma
 
 - A API da ESPN **não é oficial** e pode mudar ou sair do ar.
 - Artilheiros e assistências são **calculados por nós**, somando jogo a jogo. Podem ter pequenas diferenças em relação aos números oficiais.
-- Alguns jogadores vão ficar **sem foto**.
+- As fotos dos jogadores são **oficiais dos clubes, com direitos reservados**. O uso é por conta do dono do projeto, e as fotos saem se um clube pedir. Jogadores que chegarem depois precisam de foto nova (sem foto, aparecem as iniciais).
 - Não encontramos um **hall da fama oficial do Chelsea** (o do Barça existe).
 
 ## Próximos passos
@@ -108,7 +112,8 @@ Um de cada vez, nesta ordem:
 - [x] Escolher o design
 - [x] Escolher a stack e o nome
 - [x] Criar o repositório e a documentação
-- [ ] Criar a estrutura do projeto com o design Broadcast e as 4 abas
+- [x] Criar a estrutura do projeto com o design Broadcast e as 4 abas
+- [x] Protótipo desktop "Foco em notícias" com dados reais, fotos oficiais, uniformes e estádios
 - [ ] Confirmar que a ESPN responde a partir de um Cloudflare Worker
 - [ ] Notícias reais, com lido/não lido
 - [ ] Placar ao vivo, artilheiros e tabelas
@@ -116,4 +121,4 @@ Um de cada vez, nesta ordem:
 
 ---
 
-Vai trabalhar no código, sendo pessoa ou agente? Leia o [AGENTS.md](AGENTS.md).
+Vai trabalhar no código, sendo pessoa ou agente? Leia o [AGENTS.md](AGENTS.md), que traz o estado do projeto e o que já se sabe.

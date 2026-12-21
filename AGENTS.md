@@ -6,7 +6,7 @@ Guia para qualquer agente (ou pessoa) que for trabalhar neste projeto. Leia inte
 
 - **O que é:** site para acompanhar tudo sobre o Chelsea e o Barcelona.
 - **Nome oficial:** `Nou Bridge`. `noubridge` é só o nome da pasta.
-- **Estado em 16/12/2026:** planejamento e design prontos. Nenhum código do app escrito.
+- **Estado em 21/12/2026:** estrutura do app criada (React + Vite + Hono num Worker, ainda com dados de mentira) e protótipo desktop "Foco em notícias" pronto, com dados reais da ESPN e fotos oficiais. Falta ligar o app a dados reais. Veja "Estado do projeto".
 - **Idioma:** interface, documentação e conversa em português do Brasil.
 
 ## Como trabalhar com o dono do projeto
@@ -14,6 +14,19 @@ Guia para qualquer agente (ou pessoa) que for trabalhar neste projeto. Leia inte
 - **Uma coisa de cada vez.** Faça a etapa pedida, mostre e pare. Não emende a próxima por conta própria.
 - **Explique de forma didática** e justifique as decisões.
 - Em mudanças visuais, **mostre funcionando** no Mac e no iPhone.
+
+## Estado do projeto
+
+| Parte | Estado |
+|---|---|
+| `src/`, `worker/`, configs | Estrutura inicial. O front usa `src/data/mock.ts`. O Worker só tem `/api/health` e a rota **temporária** `/api/teste-espn` (remover quando existir a camada real da ESPN) |
+| `layouts-temporario/desktop/` | Protótipo desktop com dados reais gerados por script. **Referência visual e de dados**, ainda não portado para React |
+| `public/` | Escudos, 65 fotos de jogadores, uniformes e fotos de estádio, todos locais, cada pasta com seu arquivo de créditos |
+| `scripts/` | `gerar-dados.py` (gera o `real.js` com a ESPN) e `recortar-fundo.swift` (tira fundo de fotos no macOS) |
+| Banco, Cron, notícias reais, ao vivo | Não começados |
+
+Comandos: `npm run dev` (porta 5173), `npm run build` (faz o type-check), `npm run lint`.
+O protótipo abre em `http://localhost:5173/layouts-temporario/desktop/index.html?t=che` (ou `?t=bar`).
 
 ## Decisões fechadas
 
@@ -29,6 +42,7 @@ Não reabra sem um motivo novo ou sem o dono pedir.
 | **Notícias são a home** | É o motivo do acesso diário |
 | **100% gratuito** | Orçamento zero. Não adicione serviço pago |
 | Design **Broadcast** (layout 2) | Escolhido entre várias opções: "rápido para entender e funciona" |
+| **Fotos oficiais dos clubes, com direitos reservados, no site** | O dono autorizou e assumiu o risco (site público de portfólio). Registrado em `public/jogadores/CREDITOS.md`. Não vale para outros tipos de download |
 
 ## Stack
 
@@ -51,7 +65,11 @@ Não reabra sem um motivo novo ou sem o dono pedir.
 
 ## Design
 
-Referência: `layouts-temporario/d2.html` (abra `layouts-temporario/index.html` para ver em Mac + iPhone). É um protótipo estático com dados inventados: **referência visual, não base de código**.
+Referências, ambas **protótipos estáticos, não base de código**:
+
+- `layouts-temporario/index.html` (usa `d2.html`): Mac + iPhone, dados inventados.
+- `layouts-temporario/desktop/`: versão desktop "Foco em notícias", com dados reais. Arquivos: `index.html`, `lib.js`, `base.css` (blocos de ajuste só acrescentados no fim), `dados.js` (notícias inventadas), `real.js` (**gerado**, não edite à mão), `fotos.js` (nome do jogador → foto local).
+- As três colunas do protótipo precisam terminar na mesma altura. Para conferir: `[...document.querySelectorAll('.g > *')].map(c=>Math.round(c.getBoundingClientRect().bottom+scrollY))`.
 
 - Fontes: Barlow (texto) e Barlow Condensed (títulos e números, muitas vezes itálico 800)
 - Chelsea: `--c:#1f5bff` `--c2:#00e1ff` `--bg:#050914` `--p:#0d1424`
@@ -60,6 +78,19 @@ Referência: `layouts-temporario/d2.html` (abra `layouts-temporario/index.html` 
 - Trocar de time muda o tema inteiro, em um toque
 - Breakpoint do protótipo: 760px
 - **Atenção no iPhone:** as abas do protótipo ficam fixas embaixo, e o Safari tem a própria barra ali. Ajustar e testar para as duas não brigarem.
+
+## Dados e fotos (como foi feito)
+
+- `python3 scripts/gerar-dados.py` leva uns 45 s e reescreve `real.js` (jogos, tabelas, artilheiros, elenco completo). Os totais de gols e assistências por jogador vêm do endpoint `sports.core.api.espn.com/v2/sports/soccer/leagues/{liga}/seasons/2026/types/1/athletes/{id}/statistics/0`.
+- Fotos de jogadores: a ESPN quase não tem, então usamos as **páginas oficiais dos clubes**: fcbarcelona.com (`/en/football/first-team/players` e `/barca-b/players`; as imagens exigem `?width=600&height=600` e cabeçalhos de navegador) e chelseafc.com (`/en/teams/mens-profiles`, imagens em `img.chelseafc.com`, já sem fundo). Tratamento: `scripts/recortar-fundo.swift` e corte 240×240. Detalhes em `public/jogadores/CREDITOS.md`.
+- Uniformes 2026/27: Nike e loja oficial do Barça, ver `public/uniformes/LEIA-ME.md`. Estádios: Wikimedia Commons (CC BY-SA), ver `public/estadios/CREDITOS.md`. **O nome do autor ainda precisa aparecer no site.**
+- Dados do clube conferidos em 21/12/2026: Chelsea, presidente **Jason Gannon** ("President of Chelsea FC" no site oficial; o cargo de chairman está vago), técnico Xabi Alonso. Barça: presidente Joan Laporta, técnico Hansi Flick.
+- Outras APIs de esporte gratuitas foram varridas à procura de fotos oficiais: nenhuma entrega (ESPN 3/30 Chelsea e 0/35 Barça; TheSportsDB só recortes de comunidade; Sofascore bloqueia; API-Football tem 100 req/dia).
+
+## Regras do ambiente de trabalho
+
+- Depois de cada ajuste visual, **recarregue a guia do Chrome que já está aberta**; nunca abra guia nova.
+- Não publique nada fora (deploy, push, serviços) sem o dono autorizar.
 
 ## O que já foi testado (16/12/2026)
 
@@ -115,5 +146,8 @@ O que se sabe:
 ## Problemas em aberto
 
 - **Qualidade do feed** é o ponto mais importante do produto: a mesma notícia publicada por vários veículos deve aparecer uma vez só, e matéria que só cita o time de passagem não deve entrar. Ainda não há solução desenhada.
-- Fotos dos jogadores que faltam.
-- Uniformes da temporada atual (provável cadastro manual, uma vez por ano).
+- Créditos visíveis no site (autores das fotos de estádio, CC BY-SA).
+- Portar o protótipo desktop para React e criar a versão para iPhone.
+- Trocar o `dados.js` por notícias reais (RSS) assim que a camada de notícias existir.
+- Testar a ESPN a partir de um Worker publicado (só foi testada no `localhost`).
+- Uniformes são cadastro manual, uma vez por temporada.
