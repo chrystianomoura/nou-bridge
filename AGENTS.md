@@ -80,6 +80,8 @@ Referências, ambas **protótipos estáticos, não base de código**:
 - Barça: `--c:#c8105a` `--c2:#3b6dff` `--bg:#0c0510` `--p:#1a0d1f`
 - **Mac:** tudo numa tela só, **sem abas** (pedido do dono). Três colunas que terminam na mesma altura; abaixo de 1280px a da direita desce
 - **iPhone:** quatro abas embaixo (Notícias, Jogos, Temporada, Clube)
+  - Notícias: só notícias. Jogos: próximo jogo, campanha na liga, próximos e resultados. Temporada: competições e tabela. Clube: elenco e informações (uniforme trocado por setas)
+  - A barra é de vidro (`BarraAbas.tsx`): só ícones, a ativa abre com o nome, e a do Clube é o escudo do time escolhido
 - Trocar de time: pelos escudos oficiais no cabeçalho (Barça à esquerda, Chelsea à direita), que mudam o tema inteiro
 - **Em qualquer confronto, o mandante fica à esquerda** (o cabeçalho não é confronto)
 - Cartão do próximo jogo: os números são da competição daquele jogo; em copa e mata-mata, "Fase" no lugar de "Posição"

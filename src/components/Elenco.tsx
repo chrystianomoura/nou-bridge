@@ -61,12 +61,18 @@ export function Elenco({ time }: { time: Time }) {
 
 const Carta = memo(function Carta({ jogador }: { jogador: Jogador }) {
   return (
-    <div className="min-w-0 flex-[0_0_calc((100%-20px)/3)] snap-start rounded-[10px] border border-white/6 bg-[color-mix(in_srgb,var(--p)_85%,#000)] px-1.5 pt-3.5 pb-3 text-center md:flex-[0_0_calc((100%-40px)/5)]">
+    <div className="flex min-w-0 flex-[0_0_calc((100%-20px)/3)] flex-col items-center max-[359px]:flex-[0_0_calc((100%-10px)/2)] snap-start rounded-[10px] border border-white/6 bg-[color-mix(in_srgb,var(--p)_85%,#000)] px-1.5 pt-3.5 pb-3 text-center md:flex-[0_0_calc((100%-40px)/5)]">
       <Foto nome={jogador.nome} foto={jogador.foto} carregar="eager" semSombra className="mx-auto mb-2.5 size-[84px]" />
-      <b className="block font-cond text-[26px] leading-none font-extrabold text-c2 italic">{jogador.numero ?? '–'}</b>
-      <p className="mt-[3px] mb-0.5 text-[13px] leading-[1.15] font-semibold">{jogador.nome}</p>
-      <span className="mt-2 inline-block rounded-full border border-c/60 bg-c/35 px-3 py-1 text-[12.5px] font-semibold tracking-[.04em]">
+      <b className="block font-cond text-[clamp(26px,7.7vw,30px)] leading-none font-extrabold text-c2 italic md:text-[26px]">{jogador.numero ?? '–'}</b>
+      {/* Sempre duas linhas reservadas: as etiquetas de posição ficam alinhadas. */}
+      <p className="mt-[3px] mb-0.5 flex min-h-[2lh] items-center justify-center text-[clamp(12px,3.8vw,15px)] leading-[1.15] font-semibold text-balance md:text-[13px]">
+        {jogador.nome}
+      </p>
+      {/* mt-auto: as cartas têm todas a mesma altura, então as etiquetas se alinham pelo pé. */}
+      <span className="mt-auto pt-2">
+      <span className="inline-block rounded-full border border-c/60 bg-c/35 px-[clamp(8px,2.8vw,12px)] py-1 text-[clamp(12px,3.6vw,13.5px)] font-semibold md:px-3 md:text-[12.5px] tracking-[.04em]">
         {jogador.posicao}
+      </span>
       </span>
     </div>
   )
