@@ -1,4 +1,5 @@
-import { ABAS, type Aba, type TeamId } from '../data/mock'
+import type { Aba, TeamId } from '../data/mock'
+import { BarraAbas } from './BarraAbas'
 
 interface Props {
   timeId: TeamId
@@ -47,26 +48,8 @@ export function Nav({ timeId, aba, onAba, onTrocarTime }: Props) {
         {lado('che')}
       </div>
 
-      {/* Abas só no iPhone: barra fixa embaixo, acima da área segura.
-          No desktop tudo vai caber numa tela só. */}
-      <nav
-        role="tablist"
-        className="fixed inset-x-2.5 bottom-[calc(env(safe-area-inset-bottom)+10px)] z-10 flex justify-between gap-1 rounded-[14px] border border-white/10 bg-[#0b0f1bee] p-1.5 backdrop-blur-md md:hidden"
-      >
-        {ABAS.map((a) => (
-          <button
-            key={a}
-            role="tab"
-            aria-selected={a === aba}
-            onClick={() => onAba(a)}
-            className={`cursor-pointer px-1.5 py-2.5 font-cond text-xs font-bold tracking-[.06em] uppercase ${
-              a === aba ? 'opacity-100 shadow-[inset_0_-3px_var(--c2)]' : 'opacity-50'
-            }`}
-          >
-            {a}
-          </button>
-        ))}
-      </nav>
+      {/* Abas só no iPhone; no desktop tudo cabe numa tela só. */}
+      <BarraAbas aba={aba} onAba={onAba} escudo={LADOS[timeId].escudo} />
     </header>
   )
 }
