@@ -6,7 +6,7 @@ Guia para qualquer agente (ou pessoa) que for trabalhar neste projeto. Leia inte
 
 - **O que é:** site para acompanhar tudo sobre o Chelsea e o Barcelona.
 - **Nome oficial:** `Nou Bridge`. `noubridge` é só o nome da pasta.
-- **Estado em 28/12/2026:** app em React com a tela de desktop e as abas do iPhone, alimentado por um retrato dos dados da ESPN (não se atualiza sozinho). Notícias ainda inventadas. Falta ligar a dados reais. Veja "Estado do projeto".
+- **Estado em 29/12/2026:** app em React com a tela de desktop e as abas do iPhone. As **notícias são reais** (coleta no Worker, banco D1 local); jogos, tabelas e elenco ainda são um retrato da ESPN que não se atualiza sozinho. Nada publicado. Veja "Estado do projeto".
 - **Idioma:** interface, documentação e conversa em português do Brasil.
 
 ## Como trabalhar com o dono do projeto
@@ -19,15 +19,17 @@ Guia para qualquer agente (ou pessoa) que for trabalhar neste projeto. Leia inte
 
 | Parte | Estado |
 |---|---|
-| `src/` | App em React. Lê `src/data/retrato.json` (**gerado**, não edite à mão) e `src/data/noticias.json` (inventadas); `src/data/mock.ts` junta os dois com os dados fixos dos clubes |
-| `worker/` | Só tem `/api/health` e a rota **temporária** `/api/teste-espn` (remover quando existir a camada real da ESPN) |
+| `src/` | App em React. Lê `src/data/retrato.json` (**gerado**, não edite à mão) junto com os dados fixos dos clubes (`src/data/mock.ts`). As notícias vêm da API (`src/data/useNoticias.ts`) |
+| `worker/` | `noticias.ts` (fontes e filtro, sem dependências), `banco.ts` (D1), `index.ts` (API `/api/noticias/:time`, Cron e a rota **temporária** `/api/teste-espn`) |
 | `layouts-temporario/desktop/` | Protótipo desktop com dados reais gerados por script. Já portado para o app; **o app é a referência visual agora**, e o `real.js` daqui ainda alimenta o retrato |
 | `public/` | Escudos, 65 fotos de jogadores, uniformes e fotos de estádio, todos locais, cada pasta com seu arquivo de créditos |
 | `scripts/` | `gerar-dados.py` (gera o `real.js` com a ESPN), `gerar-retrato.mjs` (recorta o `real.js` para o app) e `recortar-fundo.swift` (tira fundo de fotos no macOS) |
-| Banco, Cron, notícias reais, ao vivo | Não começados |
+| Notícias | Funcionando no computador: D1 local e Cron a cada 15 min em `cloudflare.config.ts`. Não publicadas |
+| Placar ao vivo, ESPN no Worker, lido/não lido | Não começados |
 
 Comandos: `npm run dev` (porta 5173), `npm run build` (faz o type-check), `npm run lint`.
 O app abre em `http://localhost:5173`. Para atualizar os dados dele: `python3 scripts/gerar-dados.py && node scripts/gerar-retrato.mjs`.
+`node scripts/testar-noticias.ts` mostra o que o filtro aceita e descarta, com o motivo. No computador o Cron não dispara sozinho; para forçar a coleta: `curl http://localhost:5173/cdn-cgi/local/scheduled`.
 O protótipo abre em `http://localhost:5173/layouts-temporario/desktop/index.html?t=che` (ou `?t=bar`).
 
 ## Decisões fechadas
@@ -152,13 +154,23 @@ O que se sabe:
 - História do Chelsea (com link para o *Trophy Cabinet*): https://www.chelseafc.com/en/history
 - Não foi encontrado hall da fama oficial **do clube** Chelsea. O da Premier League é da liga; não apresentar como se fosse do clube.
 
+## Notícias: como funciona e o que já se sabe
+
+- **Fontes:** ge, Gazeta Esportiva, ESPN Brasil, Trivela, Sky Sports, BBC e Guardian. Trivela e Sky **não foram testadas a partir de um Worker**.
+- **Google Notícias recusa o Worker** (503, testado em 28/12/2026), embora responda no Mac. BBC, Guardian, ge, Gazeta, ESPN e Bing responderam.
+- Descartadas pelo dono ou por ruído: Mundo Deportivo (publica demais e mistura modalidades), Placar, UOL, Jovem Pan.
+- **Filtro:** título cita o time, o treinador ou um jogador, ou o começo do resumo cita duas vezes; junta repetidas; tira vídeos, futebol feminino, outras modalidades e guias de jogo. Funciona por palavras: deixa passar menção de passagem e não junta a mesma notícia em idiomas diferentes.
+- O banco guarda 30 dias. A tela mostra as dos últimos 7 e, se forem menos de 12, completa com as anteriores.
+- **Leitura:** painel dentro do site com até 1.500 letras do que a fonte envia no feed, e botão para o original. **Não copiar a matéria inteira** das páginas (direito autoral).
+- Lista: todas as notícias com a mesma altura.
+
 ## Problemas em aberto
 
-- **Qualidade do feed** é o ponto mais importante do produto: a mesma notícia publicada por vários veículos deve aparecer uma vez só, e matéria que só cita o time de passagem não deve entrar. Ainda não há solução desenhada.
+- **Qualidade do feed** é o ponto mais importante do produto. Há um primeiro filtro (acima); o dono vai usar por uma ou duas semanas antes de refinar.
 - Créditos visíveis no site (autores das fotos de estádio, CC BY-SA).
 - Testar no Safari do iPhone de verdade (só foi conferido em largura simulada).
-- O estado lido/não lido ainda não existe no app; entra junto com as notícias reais.
+- O estado lido/não lido ainda não existe no app.
 - A tradução de "Knockout Round Playoffs" (repescagem da Champions) no `gerar-dados.py` não foi confirmada com a ESPN.
-- Trocar o `noticias.json` por notícias reais (RSS) assim que a camada de notícias existir.
+- Na primeira publicação, medir se a coleta cabe no tempo de processamento do plano grátis; se não, dividir por time.
 - Trocar o `retrato.json` pela camada da ESPN no Worker.
 - Uniformes são cadastro manual, uma vez por temporada.

@@ -1,17 +1,10 @@
 // Dados provisórios, só para montar o visual. Mantenha o formato próximo do que a API vai devolver.
 // - retrato.json: recorte do real.js do protótipo (ESPN em 28/12/2026), sem atualização automática.
-// - noticias.json: INVENTADAS.
+// - notícias: vêm da API (ver useNoticias.ts), não daqui.
 // - clube: conferido em 21/12/2026 (ver AGENTS.md).
-import noticias from './noticias.json'
 import retrato from './retrato.json'
 
 export type TeamId = 'che' | 'bar'
-
-export interface Noticia {
-  titulo: string
-  fonte: string
-  quando: string
-}
 
 export interface Lider {
   nome: string
@@ -69,7 +62,6 @@ export interface Time {
   sigla: string
   liga: string
   retrato: Retrato
-  noticias: Noticia[]
   clube: {
     nome: string
     apelido: string
@@ -89,7 +81,6 @@ export const TIMES: Record<TeamId, Time> = {
     sigla: 'CHE',
     liga: 'Premier League',
     retrato: retrato.che,
-    noticias: noticias.che,
     clube: {
       nome: 'Chelsea Football Club',
       apelido: 'The Blues',
@@ -107,7 +98,6 @@ export const TIMES: Record<TeamId, Time> = {
     sigla: 'BAR',
     liga: 'La Liga',
     retrato: retrato.bar,
-    noticias: noticias.bar,
     clube: {
       nome: 'Futbol Club Barcelona',
       apelido: 'Blaugrana',

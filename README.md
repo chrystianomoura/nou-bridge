@@ -4,7 +4,7 @@ Tudo sobre o **Chelsea** e o **Barcelona** num site só.
 
 O nome junta os dois estádios, **Camp Nou** e **Stamford Bridge**. E *nou* significa "novo" em catalão, então também se lê como "ponte nova": uma ponte entre os dois times.
 
-> **Estado atual (28/12/2026):** o app em React já tem a tela de desktop e as abas do iPhone, com um retrato dos dados da ESPN tirado nesta data. Ele ainda não se atualiza sozinho, e as notícias são inventadas. Ligar tudo a dados reais é a próxima fase.
+> **Estado atual (29/12/2026):** o app tem a tela de desktop e as abas do iPhone, com **notícias reais** funcionando no computador. Jogos, tabelas e elenco ainda são um retrato da ESPN, sem atualização automática. Nada publicado ainda.
 
 ## Por que este projeto existe
 
@@ -62,7 +62,7 @@ Nenhuma API gratuita entrega tudo sozinha, então a gente cruza fontes. Cada uma
 | Dado | Fonte | Por quê |
 |---|---|---|
 | Jogos, placar ao vivo, tabelas, elenco, gols, escudos | **ESPN** (API pública, não oficial) | Nos testes, cobriu as competições dos dois times, inclusive as copas, sem chave |
-| Notícias | **RSS** do Google Notícias (pt-BR), BBC e The Guardian | Gratuitos e funcionaram nos testes |
+| Notícias | **RSS** do ge, Gazeta Esportiva, Trivela, Sky Sports, BBC e The Guardian, e a API da ESPN em português | Responderam nos testes; o Google Notícias recusa pedidos vindos da Cloudflare |
 | Fotos de jogadores | **Páginas oficiais dos clubes** (chelseafc.com e fcbarcelona.com) | A ESPN quase não tem fotos, e nenhuma API gratuita entrega as oficiais |
 | Uniformes | Fotos de produto da Nike e da loja do Barça, cadastro manual | Muda uma vez por temporada |
 | Fundação, presidente, estádio | **Wikidata**, sites oficiais e **Wikimedia Commons** (fotos de estádio) | Dados abertos |
@@ -119,7 +119,8 @@ Um de cada vez, nesta ordem:
 - [x] Protótipo desktop "Foco em notícias" com dados reais, fotos oficiais, uniformes e estádios
 - [x] Confirmar que a ESPN responde a partir de um Cloudflare Worker
 - [x] Levar o protótipo para React, no desktop e no iPhone
-- [ ] Notícias reais, com lido/não lido
+- [x] Notícias reais, filtradas, com leitura dentro do site
+- [ ] Marcar o que já foi lido
 - [ ] Placar ao vivo, artilheiros e tabelas
 - [ ] Aba Clube
 
