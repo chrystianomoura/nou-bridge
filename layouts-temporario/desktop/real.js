@@ -1,4 +1,4 @@
-// Dados reais da ESPN (gerado em 21/12/2026 15:51, horário de Brasília)
+// Dados reais da ESPN (gerado em 28/12/2026 23:33, horário de Brasília)
 const REAL = {
  "che": {
   "torn": [
@@ -6,13 +6,13 @@ const REAL = {
     "n": "Premier League",
     "art": [
      [
-      "Morgan Rogers",
-      6,
+      "João Pedro",
+      8,
       null
      ],
      [
-      "João Pedro",
-      5,
+      "Morgan Rogers",
+      6,
       null
      ],
      [
@@ -29,11 +29,11 @@ const REAL = {
      ],
      [
       "Cole Palmer",
-      3,
+      4,
       null
      ],
      [
-      "João Pedro",
+      "Morgan Rogers",
       3,
       null
      ]
@@ -42,162 +42,162 @@ const REAL = {
      [
       1,
       "Arsenal",
-      16,
+      17,
       14,
-      37,
+      38,
       "359"
      ],
      [
       2,
       "Man City",
-      16,
-      11,
-      31,
+      17,
+      12,
+      34,
       "382"
      ],
      [
       3,
       "Brighton",
-      16,
-      21,
-      30,
+      17,
+      25,
+      33,
       "331"
      ],
      [
       4,
       "Liverpool",
-      16,
+      17,
       7,
-      29,
+      30,
       "364"
      ],
      [
       5,
+      "Aston Villa",
+      17,
+      8,
+      28,
+      "362"
+     ],
+     [
+      6,
       "Leeds",
-      16,
-      10,
+      17,
+      8,
       27,
       "357"
      ],
      [
-      6,
+      7,
       "Brentford",
-      16,
+      17,
       12,
-      25,
+      26,
       "337"
      ],
      [
-      7,
+      8,
+      "Chelsea",
+      17,
+      3,
+      26,
+      "363"
+     ],
+     [
+      9,
+      "Hull",
+      17,
+      6,
+      25,
+      "306"
+     ],
+     [
+      10,
       "Newcastle",
-      16,
-      4,
+      17,
+      3,
       25,
       "361"
      ],
      [
-      8,
-      "Hull",
-      16,
-      6,
-      24,
-      "306"
-     ],
-     [
-      9,
-      "Chelsea",
-      15,
-      3,
+      11,
+      "Spurs",
+      17,
+      1,
       23,
-      "363"
+      "367"
      ],
      [
-      10,
+      12,
       "Bournemouth",
-      16,
-      0,
+      17,
+      -1,
       23,
       "349"
      ],
      [
-      11,
-      "Aston Villa",
-      15,
-      4,
-      22,
-      "362"
-     ],
-     [
-      12,
-      "Spurs",
-      16,
-      0,
-      20,
-      "367"
-     ],
-     [
       13,
       "Nottm Forest",
-      16,
-      -4,
+      17,
+      -6,
       18,
       "393"
      ],
      [
       14,
       "Everton",
-      16,
-      -5,
+      17,
+      -7,
       18,
       "368"
      ],
      [
       15,
-      "Coventry",
+      "Sunderland",
+      17,
+      -9,
+      17,
+      "366"
+     ],
+     [
       16,
-      -17,
+      "Coventry",
+      17,
+      -19,
       16,
       "388"
      ],
      [
-      16,
-      "Sunderland",
-      16,
-      -11,
+      17,
+      "Man Utd",
+      17,
+      -12,
       14,
-      "366"
+      "360"
      ],
      [
-      17,
+      18,
       "Fulham",
-      16,
-      -8,
+      17,
+      -12,
       13,
       "370"
      ],
      [
-      18,
+      19,
       "C Palace",
-      16,
+      17,
       -16,
-      12,
+      13,
       "384"
      ],
      [
-      19,
-      "Ipswich",
-      16,
-      -17,
-      12,
-      "373"
-     ],
-     [
       20,
-      "Man Utd",
-      16,
-      -14,
-      11,
-      "360"
+      "Ipswich",
+      17,
+      -17,
+      13,
+      "373"
      ]
     ]
    },
@@ -300,199 +300,199 @@ const REAL = {
    [
     1,
     "Arsenal",
-    16,
+    17,
     14,
-    37,
+    38,
     "359"
    ],
    [
     2,
     "Man City",
-    16,
-    11,
-    31,
+    17,
+    12,
+    34,
     "382"
    ],
    [
     3,
     "Brighton",
-    16,
-    21,
-    30,
+    17,
+    25,
+    33,
     "331"
    ],
    [
     4,
     "Liverpool",
-    16,
+    17,
     7,
-    29,
+    30,
     "364"
    ],
    [
     5,
+    "Aston Villa",
+    17,
+    8,
+    28,
+    "362"
+   ],
+   [
+    6,
     "Leeds",
-    16,
-    10,
+    17,
+    8,
     27,
     "357"
    ],
    [
-    6,
+    7,
     "Brentford",
-    16,
+    17,
     12,
-    25,
+    26,
     "337"
    ],
    [
-    7,
+    8,
+    "Chelsea",
+    17,
+    3,
+    26,
+    "363"
+   ],
+   [
+    9,
+    "Hull",
+    17,
+    6,
+    25,
+    "306"
+   ],
+   [
+    10,
     "Newcastle",
-    16,
-    4,
+    17,
+    3,
     25,
     "361"
    ],
    [
-    8,
-    "Hull",
-    16,
-    6,
-    24,
-    "306"
-   ],
-   [
-    9,
-    "Chelsea",
-    15,
-    3,
+    11,
+    "Spurs",
+    17,
+    1,
     23,
-    "363"
+    "367"
    ],
    [
-    10,
+    12,
     "Bournemouth",
-    16,
-    0,
+    17,
+    -1,
     23,
     "349"
    ],
    [
-    11,
-    "Aston Villa",
-    15,
-    4,
-    22,
-    "362"
-   ],
-   [
-    12,
-    "Spurs",
-    16,
-    0,
-    20,
-    "367"
-   ],
-   [
     13,
     "Nottm Forest",
-    16,
-    -4,
+    17,
+    -6,
     18,
     "393"
    ],
    [
     14,
     "Everton",
-    16,
-    -5,
+    17,
+    -7,
     18,
     "368"
    ],
    [
     15,
-    "Coventry",
+    "Sunderland",
+    17,
+    -9,
+    17,
+    "366"
+   ],
+   [
     16,
-    -17,
+    "Coventry",
+    17,
+    -19,
     16,
     "388"
    ],
    [
-    16,
-    "Sunderland",
-    16,
-    -11,
+    17,
+    "Man Utd",
+    17,
+    -12,
     14,
-    "366"
+    "360"
    ],
    [
-    17,
+    18,
     "Fulham",
-    16,
-    -8,
+    17,
+    -12,
     13,
     "370"
    ],
    [
-    18,
+    19,
     "C Palace",
-    16,
+    17,
     -16,
-    12,
+    13,
     "384"
    ],
    [
-    19,
-    "Ipswich",
-    16,
-    -17,
-    12,
-    "373"
-   ],
-   [
     20,
-    "Man Utd",
-    16,
-    -14,
-    11,
-    "360"
+    "Ipswich",
+    17,
+    -17,
+    13,
+    "373"
    ]
   ],
-  "pos": 9,
-  "pts": 23,
-  "jogosLiga": 15,
+  "pos": 8,
+  "pts": 26,
+  "jogosLiga": 17,
   "rec": [
-   7,
+   8,
    2,
-   6
+   7
   ],
   "nums": [
    [
     "Gols marcados",
-    "30"
+    "33"
    ],
    [
     "Gols sofridos",
-    "27"
+    "30"
    ],
    [
     "Em casa",
-    "5V 1E 2D"
+    "5V 1E 3D"
    ],
    [
     "Fora de casa",
-    "2V 1E 4D"
+    "3V 1E 4D"
    ]
   ],
   "art": [
    [
-    "Morgan Rogers",
-    6,
+    "João Pedro",
+    8,
     null
    ],
    [
-    "João Pedro",
-    5,
+    "Morgan Rogers",
+    6,
     null
    ],
    [
@@ -519,17 +519,17 @@ const REAL = {
    ],
    [
     "Cole Palmer",
+    4,
+    null
+   ],
+   [
+    "Morgan Rogers",
     3,
     null
    ],
    [
     "João Pedro",
     3,
-    null
-   ],
-   [
-    "Morgan Rogers",
-    2,
     null
    ],
    [
@@ -543,7 +543,7 @@ const REAL = {
     9,
     "João Pedro",
     "Atacante",
-    5,
+    8,
     3
    ],
    [
@@ -551,7 +551,14 @@ const REAL = {
     "Morgan Rogers",
     "Meia",
     6,
-    2
+    3
+   ],
+   [
+    10,
+    "Cole Palmer",
+    "Meia",
+    4,
+    4
    ],
    [
     7,
@@ -559,13 +566,6 @@ const REAL = {
     "Atacante",
     3,
     5
-   ],
-   [
-    10,
-    "Cole Palmer",
-    "Meia",
-    4,
-    3
    ],
    [
     22,
@@ -651,7 +651,7 @@ const REAL = {
     "Malo Gusto",
     "Defensor",
     0,
-    0
+    1
    ],
    [
     29,
@@ -693,7 +693,7 @@ const REAL = {
     "Cole Palmer",
     "Meia",
     4,
-    3
+    4
    ],
    [
     14,
@@ -707,7 +707,7 @@ const REAL = {
     "Morgan Rogers",
     "Meia",
     6,
-    2
+    3
    ],
    [
     23,
@@ -755,7 +755,7 @@ const REAL = {
     9,
     "João Pedro",
     "Atacante",
-    5,
+    8,
     3
    ],
    [
@@ -854,7 +854,7 @@ const REAL = {
   "comp": [
    [
     "Premier League",
-    "9º lugar",
+    "8º lugar",
     "Em disputa"
    ],
    [
@@ -869,6 +869,22 @@ const REAL = {
    ]
   ],
   "res": [
+   [
+    "Coventry",
+    "1 – 3",
+    "V",
+    "Premier League",
+    "27 DEZ",
+    "F"
+   ],
+   [
+    "Aston Villa",
+    "0 – 2",
+    "D",
+    "Premier League",
+    "21 DEZ",
+    "C"
+   ],
    [
     "Man City",
     "3 – 3",
@@ -892,37 +908,9 @@ const REAL = {
     "Premier League",
     "2 DEZ",
     "C"
-   ],
-   [
-    "Nottm Forest",
-    "3 – 2",
-    "D",
-    "Premier League",
-    "27 NOV",
-    "F"
-   ],
-   [
-    "Leeds",
-    "1 – 4",
-    "D",
-    "Premier League",
-    "21 NOV",
-    "C"
    ]
   ],
   "prox": [
-   [
-    "Aston Villa",
-    "Premier League",
-    "SEG 21 DEZ · 17:00",
-    "C"
-   ],
-   [
-    "Coventry",
-    "Premier League",
-    "DOM 27 DEZ · 11:00",
-    "F"
-   ],
    [
     "Ipswich",
     "Premier League",
@@ -934,18 +922,30 @@ const REAL = {
     "Premier League",
     "DOM 3 JAN · 11:00",
     "C"
+   ],
+   [
+    "C Palace",
+    "Premier League",
+    "QUA 6 JAN · 16:30",
+    "F"
+   ],
+   [
+    "Man Utd",
+    "FA Cup",
+    "DOM 10 JAN · 13:30",
+    "C"
    ]
   ],
-  "adv": "Aston Villa",
-  "advS": "AVL",
+  "adv": "Ipswich",
+  "advS": "IPS",
   "advCor": "#444",
-  "dia": "SEG",
-  "data": "21 DEZ",
-  "hora": "17:00",
-  "dias": 0,
-  "est": "Stamford Bridge",
+  "dia": "QUA",
+  "data": "30 DEZ",
+  "hora": "17:15",
+  "dias": 2,
+  "est": "Portman Road",
   "ligaProx": "Premier League",
-  "advId": "362",
+  "advId": "373",
   "meId": 363
  },
  "bar": {
@@ -1014,8 +1014,8 @@ const REAL = {
      [
       4,
       "Betis",
-      16,
-      5,
+      17,
+      4,
       31,
       "244"
      ],
@@ -1029,6 +1029,14 @@ const REAL = {
      ],
      [
       6,
+      "Athletic",
+      17,
+      10,
+      27,
+      "93"
+     ],
+     [
+      7,
       "Villarreal",
       17,
       8,
@@ -1036,20 +1044,12 @@ const REAL = {
       "102"
      ],
      [
-      7,
+      8,
       "Real Sociedad",
       18,
       -9,
       25,
       "89"
-     ],
-     [
-      8,
-      "Athletic",
-      16,
-      9,
-      24,
-      "93"
      ],
      [
       9,
@@ -1515,7 +1515,7 @@ const REAL = {
       "pl": null,
       "r": null,
       "pen": null,
-      "data": "QUA 6 JAN · 17:00",
+      "data": "QUI 7 JAN · 17:00",
       "casa": "F"
      }
     ],
@@ -1574,8 +1574,8 @@ const REAL = {
    [
     4,
     "Betis",
-    16,
-    5,
+    17,
+    4,
     31,
     "244"
    ],
@@ -1589,6 +1589,14 @@ const REAL = {
    ],
    [
     6,
+    "Athletic",
+    17,
+    10,
+    27,
+    "93"
+   ],
+   [
+    7,
     "Villarreal",
     17,
     8,
@@ -1596,20 +1604,12 @@ const REAL = {
     "102"
    ],
    [
-    7,
+    8,
     "Real Sociedad",
     18,
     -9,
     25,
     "89"
-   ],
-   [
-    8,
-    "Athletic",
-    16,
-    9,
-    24,
-    "93"
    ],
    [
     9,
@@ -2220,7 +2220,7 @@ const REAL = {
    [
     "Gijón",
     "Copa del Rey",
-    "QUA 6 JAN · 17:00",
+    "QUI 7 JAN · 17:00",
     "F"
    ],
    [
@@ -2242,7 +2242,7 @@ const REAL = {
   "dia": "SÁB",
   "data": "2 JAN",
   "hora": "17:00",
-  "dias": 12,
+  "dias": 5,
   "est": "RCDE Stadium",
   "ligaProx": "La Liga",
   "advId": "88",
