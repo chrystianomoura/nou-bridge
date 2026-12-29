@@ -1,0 +1,67 @@
+// Guarda no D1 tudo o que as fontes publicaram. O filtro roda na leitura,
+// então mudar uma regra vale também para o que já foi guardado.
+import retrato from '../src/data/retrato.json'
+import { coletar, DIAS, DIAS_MAXIMO, filtrar, MINIMO, porPreferencia, TRECHO, type Noticia, type TeamId } from './noticias'
+
+const DIA = 86400_000
+export const INTERVALO = 15 * 60_000
+
+async function preparar(db: D1Database) {
+  await db.batch([
+    db.prepare(
+      `CREATE TABLE IF NOT EXISTS noticias (
+         time TEXT NOT NULL, link TEXT NOT NULL, titulo TEXT NOT NULL, fonte TEXT NOT NULL,
+         publicada INTEGER NOT NULL, corpo TEXT NOT NULL, PRIMARY KEY (time, link))`,
+    ),
+    db.prepare('CREATE TABLE IF NOT EXISTS coletas (time TEXT PRIMARY KEY, quando INTEGER NOT NULL)'),
+  ])
+}
+
+export async function atualizar(db: D1Database, time: TeamId) {
+  await preparar(db)
+  const { itens, falhas } = await coletar(time)
+  if (falhas.length) console.warn(`notícias ${time}:`, falhas.join('; '))
+  const agora = Date.now()
+  const limite = agora - DIAS_MAXIMO * DIA
+  // Só grava o que é novo ou mudou, para poupar a cota de escrita do plano grátis.
+  const gravar = db.prepare(
+    `INSERT INTO noticias (time, link, titulo, fonte, publicada, corpo) VALUES (?1, ?2, ?3, ?4, ?5, ?6)
+     ON CONFLICT (time, link) DO UPDATE SET titulo = ?3, corpo = ?6 WHERE titulo <> ?3 OR corpo <> ?6`,
+  )
+  await db.batch([
+    ...itens
+      .filter((n) => n.link && n.titulo && n.publicada > limite)
+      .map((n) => gravar.bind(time, n.link, n.titulo, n.fonte, n.publicada, n.corpo.slice(0, TRECHO))),
+    db.prepare('DELETE FROM noticias WHERE publicada < ?').bind(limite),
+    // Se todas as fontes falharem, não marca a coleta: tenta de novo no próximo pedido.
+    ...(itens.length
+      ? [db.prepare('INSERT OR REPLACE INTO coletas (time, quando) VALUES (?, ?)').bind(time, agora)]
+      : []),
+  ])
+}
+
+export async function ultimaColeta(db: D1Database, time: TeamId): Promise<number | null> {
+  await preparar(db)
+  return db.prepare('SELECT quando FROM coletas WHERE time = ?').bind(time).first<number>('quando')
+}
+
+export async function ler(db: D1Database, time: TeamId) {
+  const { results } = await db
+    .prepare('SELECT titulo, fonte, link, publicada, corpo FROM noticias WHERE time = ?')
+    .bind(time)
+    .all<Omit<Noticia, 'tambemEm'>>()
+  const itens = results.map((n) => ({ ...n, tambemEm: [] }))
+  const jogadores = retrato[time].elenco.map((j) => j.nome)
+  const agora = Date.now()
+  const { aceitas } = filtrar(time, porPreferencia(time, itens), jogadores, agora, DIAS_MAXIMO)
+  // aceitas vem da mais nova para a mais velha: entram todas as recentes e, se forem poucas, as anteriores.
+  const recentes = aceitas.filter((n) => n.publicada > agora - DIAS * DIA).length
+  return aceitas.slice(0, Math.max(recentes, MINIMO)).map(({ titulo, fonte, link, publicada, corpo }) => ({
+    titulo,
+    fonte,
+    link,
+    publicada,
+    // Se foi cortado, termina numa palavra inteira.
+    trecho: corpo.length < TRECHO ? corpo : `${corpo.slice(0, corpo.lastIndexOf(' '))}…`,
+  }))
+}

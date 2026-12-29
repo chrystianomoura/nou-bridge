@@ -44,7 +44,7 @@ export default function App() {
         {/* A altura vem das colunas laterais; as notícias rolam por dentro. */}
         <div className="relative">
           <div className="absolute inset-0 flex flex-col gap-[18px]">
-            <Feed noticias={time.noticias} />
+            <Feed time={time.id} />
             <Elenco key={time.id} time={time} />
           </div>
         </div>

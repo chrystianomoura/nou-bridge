@@ -11,7 +11,7 @@ export function Noticias({ time }: { time: Time }) {
   return (
     <>
       <ProximoJogo time={time} />
-      <Feed noticias={time.noticias} />
+      <Feed time={time.id} />
     </>
   )
 }
