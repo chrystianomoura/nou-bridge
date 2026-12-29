@@ -3,12 +3,15 @@ import type { Time } from '../data/mock'
 import { tomClaro } from './estilos'
 import { ComPontos } from './Ponto'
 
-const linha = 'border-b border-white/6 py-[11px] last:border-b-0'
-const secundario = `text-[12.5px] font-medium tracking-[.07em] uppercase ${tomClaro}`
+// No iPhone os tamanhos acompanham a largura da tela (mínimo para o SE, máximo nos maiores).
+// No Mac, as colunas são estreitas e ficam com os tamanhos de sempre.
+const linha = 'border-b border-white/6 py-[clamp(12px,3.7vw,14px)] last:border-b-0 md:py-[11px]'
+const secundario = `text-[clamp(12.5px,3.6vw,14px)] font-medium tracking-[.07em] uppercase max-[359px]:tracking-[.02em] md:text-[12.5px] ${tomClaro}`
+const nomeJogo = 'm-0 text-[clamp(16px,4.6vw,18px)] font-semibold md:text-[15px]'
 
 function Cartao({ titulo, sub, children }: { titulo: string; sub?: string; children: ReactNode }) {
   return (
-    <section className="rounded-[14px] border border-white/8 bg-panel p-5">
+    <section className="rounded-[14px] border border-white/8 bg-panel p-5 max-[359px]:px-3">
       <h3 className="mt-0 mb-3 text-center font-cond text-2xl font-extrabold tracking-[.06em] uppercase italic">
         {titulo}
         {sub && <em className="block font-sans text-sm font-semibold tracking-[.03em] normal-case not-italic">{sub}</em>}
@@ -47,9 +50,9 @@ export function Campanha({ time }: { time: Time }) {
       </div>
       <div className="mt-2">
         {r.nums.map(([rotulo, valor]) => (
-          <div key={rotulo} className="flex items-baseline justify-between gap-2.5 border-b border-white/6 py-2.5 font-semibold last:border-b-0">
+          <div key={rotulo} className="flex items-baseline justify-between gap-2.5 border-b border-white/6 py-[clamp(11px,3.2vw,12px)] text-[clamp(16px,4.4vw,17px)] font-semibold last:border-b-0 md:py-2.5 md:text-[15px]">
             <span>{rotulo}</span>
-            <b className="font-cond text-[22px] font-extrabold text-c2 italic">
+            <b className="font-cond text-[clamp(23px,6.6vw,26px)] font-extrabold text-c2 italic md:text-[22px]">
               <Placares texto={valor} />
             </b>
           </div>
@@ -64,7 +67,7 @@ export function ProximosJogos({ time }: { time: Time }) {
     <Cartao titulo="Próximos jogos">
       {time.retrato.prox.map(([adv, liga, quando, mando]) => (
         <div key={quando} className={`text-center ${linha}`}>
-          <p className="m-0 text-[15px] font-semibold">
+          <p className={nomeJogo}>
             {mando === 'C' ? `${time.nome} x ${adv}` : `${adv} x ${time.nome}`}
           </p>
           <ComPontos partes={[liga, ...quando.split(' · ')]} className={`mt-1.5 justify-center ${secundario}`} />
@@ -81,13 +84,13 @@ export function Resultados({ time }: { time: Time }) {
     <Cartao titulo="Resultados recentes">
       {time.retrato.res.map(([adv, placar, res, liga, data, mando]) => (
         <div key={data} className={`grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1.5 ${linha}`}>
-          <p className="m-0 text-[15px] font-semibold">
-            <span className={`mr-2 inline-grid size-5 place-items-center rounded font-cond text-xs font-extrabold ${PILULA[res]}`}>
+          <p className={nomeJogo}>
+            <span className={`mr-2 inline-grid size-[clamp(22px,6.2vw,24px)] place-items-center rounded align-[-4px] font-cond text-sm font-extrabold md:size-5 md:align-baseline md:text-xs ${PILULA[res]}`}>
               {res}
             </span>
             {mando === 'C' ? `${time.nome} x ${adv}` : `${adv} x ${time.nome}`}
           </p>
-          <b className="col-start-2 row-span-2 row-start-1 font-cond text-2xl font-extrabold italic">{placar}</b>
+          <b className="col-start-2 row-span-2 row-start-1 font-cond text-[clamp(26px,7.7vw,30px)] font-extrabold italic md:text-2xl">{placar}</b>
           <ComPontos partes={[liga, data]} className={secundario} />
         </div>
       ))}
@@ -106,10 +109,10 @@ export function Competicoes({ time }: { time: Time }) {
       {time.retrato.comp.map(([nome, fase, status]) => (
         <div key={nome} className={`flex items-center justify-between gap-2.5 ${linha}`}>
           <div>
-            <p className="m-0 text-[15px] font-semibold">{nome}</p>
+            <p className={nomeJogo}>{nome}</p>
             <span className={secundario}>{fase}</span>
           </div>
-          <span className={`rounded px-2 py-[3px] text-xs font-bold tracking-[.06em] whitespace-nowrap uppercase ${ETIQUETA[status] ?? 'bg-white/8 text-[#cbd5e1]'}`}>
+          <span className={`rounded px-2 py-[3px] text-[clamp(12px,3.4vw,13px)] font-bold md:text-xs tracking-[.06em] whitespace-nowrap uppercase ${ETIQUETA[status] ?? 'bg-white/8 text-[#cbd5e1]'}`}>
             {status}
           </span>
         </div>
