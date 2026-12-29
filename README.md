@@ -20,10 +20,12 @@ Os escudos no topo trocam Chelsea ↔ Barça em um toque. No **Mac** tudo cabe n
 
 | Aba | Conteúdo |
 |---|---|
-| **Notícias** (home) | Próximo jogo no topo e o feed de notícias dos últimos dias, marcando o que já foi lido |
-| **Jogos** | Placar ao vivo, próximos jogos, jogos anteriores, quem fez gol e quem deu assistência |
-| **Temporada** | Competições em disputa, tabelas, artilheiros por competição e da temporada, assistências, elenco com número e posição |
-| **Clube** | Emblema, fundação, presidente, história, troféus por competição, estádio com fotos, uniformes e hall da fama (quando existe um oficial) |
+| **Notícias** (home) | O feed de notícias dos últimos dias, marcando o que já foi lido |
+| **Jogos** | Próximo jogo, campanha na liga, próximos jogos, resultados, placar ao vivo, quem fez gol e quem deu assistência |
+| **Temporada** | Competições em disputa, tabelas, artilheiros por competição e da temporada, assistências |
+| **Clube** | Elenco com número e posição, emblema, fundação, presidente, história, troféus por competição, estádio com fotos, uniformes e hall da fama (quando existe um oficial) |
+
+No iPhone, a barra de abas é de vidro, e o ícone do Clube é o escudo do time escolhido. Lido/não lido, placar ao vivo, história, troféus e hall da fama ainda não existem.
 
 ## As decisões, e o porquê de cada uma
 
@@ -120,9 +122,13 @@ Um de cada vez, nesta ordem:
 - [x] Confirmar que a ESPN responde a partir de um Cloudflare Worker
 - [x] Levar o protótipo para React, no desktop e no iPhone
 - [x] Notícias reais, filtradas, com leitura dentro do site
+- [x] Ajustar a tela do iPhone
+- [ ] Conferir num iPhone de verdade
 - [ ] Marcar o que já foi lido
-- [ ] Placar ao vivo, artilheiros e tabelas
-- [ ] Aba Clube
+- [ ] Publicar na Cloudflare
+- [ ] Jogos, tabelas e elenco atualizados sozinhos pela ESPN
+- [ ] Placar ao vivo
+- [ ] Completar a aba Clube (história, troféus, hall da fama)
 
 ---
 
