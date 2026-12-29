@@ -331,3 +331,14 @@ nav.top{display:flex;align-items:center;gap:6px;padding:18px 36px;max-width:1480
 /* foto retangular (-ret) esticava na altura natural: trilha da grade com tamanho fixo */
 .ft{grid-template-columns:100%;grid-template-rows:100%}
 .ft img{min-height:0;max-width:100%;max-height:100%}
+
+/* Ajuste: cabeçalho em ponte (troca de time pelos escudos). */
+nav.ponte{display:flex;align-items:center;justify-content:center;gap:28px;padding:14px 16px}
+.ponte span{font:italic 800 24px 'Barlow Condensed';letter-spacing:.32em;text-transform:uppercase;white-space:nowrap}
+.ponte .lado{position:relative;width:64px;height:64px;padding:0;background:none;border:0;cursor:pointer;display:grid;place-items:center}
+.ponte .lado img{width:40px;height:40px;object-fit:contain;opacity:.6;filter:grayscale(.35);transition:all .25s}
+.ponte .lado:hover img,.ponte .lado:focus-visible img{opacity:.85;filter:none}
+.ponte .lado.on{cursor:default}
+.ponte .lado.on img{width:56px;height:56px;opacity:1;filter:none}
+.ponte .lado.on:after{content:"";position:absolute;bottom:-5px;width:28px;height:3px;border-radius:2px;background:var(--c2)}
+@media (max-width:760px){nav.ponte{gap:14px}.ponte span{font-size:18px;letter-spacing:.2em}}
