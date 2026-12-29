@@ -57,7 +57,7 @@ Não reabra sem um motivo novo ou sem o dono pedir.
 
 1. O front fala com a API do Worker. O Worker fala com as fontes externas, com cache.
 2. Um Cron busca os RSS (por volta de cada 15 min) e grava as notícias no D1.
-3. Quando um jogo termina, o Worker processa **só aquele jogo** e grava gols e assistências. Artilheiros da temporada são uma soma no D1. Não recalcule a temporada inteira a cada execução.
+3. Quando um jogo termina, o Worker processa **só aquele jogo** e grava gols e assistências. Artilheiros da temporada são uma soma no D1. Não recalcule a temporada inteira a cada execução. (Os totais por competição também vêm prontos no `roster` da ESPN, ver "O que já foi testado"; avaliar antes de construir a soma.)
 4. **O lido/não lido do dono é protegido.** O site será público (portfólio): só o dono escreve esse estado no D1, com uma chave. Visitante guarda o dele no próprio navegador.
 5. **Nenhuma chave de API no front.**
 6. Se uma fonte cair, manter o último dado bom em vez de mostrar tela vazia.
@@ -81,7 +81,7 @@ Referências, ambas **protótipos estáticos, não base de código**:
 
 ## Dados e fotos (como foi feito)
 
-- `python3 scripts/gerar-dados.py` leva uns 45 s e reescreve `real.js` (jogos, tabelas, artilheiros, elenco completo). Os totais de gols e assistências por jogador vêm do endpoint `sports.core.api.espn.com/v2/sports/soccer/leagues/{liga}/seasons/2026/types/1/athletes/{id}/statistics/0`.
+- `python3 scripts/gerar-dados.py` leva uns 45 s e reescreve `real.js` (jogos, tabelas, artilheiros, elenco completo). Os totais de gols e assistências por jogador vêm do endpoint `sports.core.api.espn.com/v2/sports/soccer/leagues/{liga}/seasons/2026/types/1/athletes/{id}/statistics/0` (só funciona fora do Worker; no app, use o `roster`, ver abaixo).
 - Fotos de jogadores: a ESPN quase não tem, então usamos as **páginas oficiais dos clubes**: fcbarcelona.com (`/en/football/first-team/players` e `/barca-b/players`; as imagens exigem `?width=600&height=600` e cabeçalhos de navegador) e chelseafc.com (`/en/teams/mens-profiles`, imagens em `img.chelseafc.com`, já sem fundo). Tratamento: `scripts/recortar-fundo.swift` e corte 240×240. Detalhes em `public/jogadores/CREDITOS.md`.
 - Uniformes 2026/27: Nike e loja oficial do Barça, ver `public/uniformes/LEIA-ME.md`. Estádios: Wikimedia Commons (CC BY-SA), ver `public/estadios/CREDITOS.md`. **O nome do autor ainda precisa aparecer no site.**
 - Dados do clube conferidos em 21/12/2026: Chelsea, presidente **Jason Gannon** ("President of Chelsea FC" no site oficial; o cargo de chairman está vago), técnico Xabi Alonso. Barça: presidente Joan Laporta, técnico Hansi Flick.
@@ -122,7 +122,9 @@ O que se sabe:
 - Elenco vem com número e posição. **Foto quase nunca vem** (3 de 30 no Chelsea, 0 de 35 no Barça).
 - Ao vivo: o relógio avançou normalmente num jogo acompanhado por 4 minutos. **Atraso na atualização do placar após um gol não foi medido.**
 - Responde com `Access-Control-Allow-Origin: *`.
-- **Não testado ainda: se responde a requisições vindas de um Cloudflare Worker.** Validar cedo. Plano B: o navegador chama a ESPN direto para o placar ao vivo.
+- **Responde a um Cloudflare Worker** (testado em 28/12/2026, datacenter GRU): jogos passados e futuros, placares do dia, `summary` com os lances de gol, elenco e tabelas de `eng.1` e `esp.1`. Não testado: copas, Champions e placar durante um jogo ao vivo.
+- **`sports.core.api.espn.com` é bloqueado no Worker** (403, mesmo com User-Agent de navegador), embora responda no Mac. Não use esse endereço no app.
+- **Totais de gols e assistências por jogador: use o `roster`** (`athletes[].statistics.splits.categories[].stats[]`, campos `totalGoals` e `goalAssists`), uma chamada por time e competição. Em 28/12/2026 bateu com o `sports.core` em todos os jogadores de `eng.1` (Chelsea) e de `esp.1` e `uefa.champions` (Barça). Nas copas não foi comparado. Alguns jogadores vêm sem estatística.
 
 ### Outras fontes
 
@@ -149,5 +151,4 @@ O que se sabe:
 - Créditos visíveis no site (autores das fotos de estádio, CC BY-SA).
 - Portar o protótipo desktop para React e criar a versão para iPhone.
 - Trocar o `dados.js` por notícias reais (RSS) assim que a camada de notícias existir.
-- Testar a ESPN a partir de um Worker publicado (só foi testada no `localhost`).
 - Uniformes são cadastro manual, uma vez por temporada.

@@ -100,7 +100,7 @@ Nenhuma API gratuita entrega tudo sozinha, então a gente cruza fontes. Cada uma
 ## Limitações conhecidas
 
 - A API da ESPN **não é oficial** e pode mudar ou sair do ar.
-- Artilheiros e assistências são **calculados por nós**, somando jogo a jogo. Podem ter pequenas diferenças em relação aos números oficiais.
+- A ESPN bloqueia na Cloudflare o endereço de estatísticas por jogador (`sports.core`). Os totais de gols e assistências vêm da lista do elenco, que funciona.
 - As fotos dos jogadores são **oficiais dos clubes, com direitos reservados**. O uso é por conta do dono do projeto, e as fotos saem se um clube pedir. Jogadores que chegarem depois precisam de foto nova (sem foto, aparecem as iniciais).
 - Não encontramos um **hall da fama oficial do Chelsea** (o do Barça existe).
 
@@ -114,7 +114,7 @@ Um de cada vez, nesta ordem:
 - [x] Criar o repositório e a documentação
 - [x] Criar a estrutura do projeto com o design Broadcast e as 4 abas
 - [x] Protótipo desktop "Foco em notícias" com dados reais, fotos oficiais, uniformes e estádios
-- [ ] Confirmar que a ESPN responde a partir de um Cloudflare Worker
+- [x] Confirmar que a ESPN responde a partir de um Cloudflare Worker
 - [ ] Notícias reais, com lido/não lido
 - [ ] Placar ao vivo, artilheiros e tabelas
 - [ ] Aba Clube
