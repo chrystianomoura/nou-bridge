@@ -10,7 +10,13 @@ const $ = (h) => h
 // Ponte: Barça sempre à esquerda, Chelsea à direita; só o destaque muda de lado.
 const lado = (t, id, nome) => `<button class="lado${t === T ? ' on' : ''}" ${t === T ? 'aria-current="true"' : 'onclick="flip()"'} aria-label="${nome}"><img src="/escudos/${id}-dark.png" alt=""></button>`
 const nav = () => `<nav class="ponte">${lado('bar', 83, 'Barcelona')}<span>Nou Bridge</span>${lado('che', 363, 'Chelsea')}</nav>`
-const hero = (sm = false) => `<div class="hero ${sm ? 'sm' : ''}" style="--adv:${d.advCor}"><div class="vs"><div class="t a"><div class="cr"><img src="/escudos/${d.meId}.png" alt="${d.sigla}"></div><p>${d.nome}</p></div><div class="hr"><div class="hb">${d.hora}<small>${d.dia} ${d.data}</small></div></div><div class="t b"><div class="cr"><img src="/escudos/${d.advId}.png" alt="${d.advS}"></div><p>${d.adv}</p></div></div><div class="hk"><span class="lb">Próximo jogo:</span> ${d.ligaProx || d.liga}<span class="est"><span class="lb">Local:</span> ${d.est}</span></div>${stats()}</div>`
+// Convenção do futebol: o mandante fica à esquerda, o visitante à direita.
+const hero = (sm = false) => {
+  const meu = `<div class="cr"><img src="/escudos/${d.meId}.png" alt="${d.sigla}"></div><p>${d.nome}</p></div>`
+  const adv = `<div class="cr"><img src="/escudos/${d.advId}.png" alt="${d.advS}"></div><p>${d.adv}</p></div>`
+  const [casa, fora] = !d.prox || d.prox[0][3] === 'C' ? [meu, adv] : [adv, meu]
+  return `<div class="hero ${sm ? 'sm' : ''}" style="--adv:${d.advCor}"><div class="vs"><div class="t a">${casa}<div class="hr"><div class="hb">${d.hora}<small>${d.dia} ${d.data}</small></div></div><div class="t b">${fora}</div><div class="hk"><span class="lb">Próximo jogo:</span> ${d.ligaProx || d.liga}<span class="est"><span class="lb">Local:</span> ${d.est}</span></div>${stats()}</div>`
+}
 const stats = () => `<div class="stats"><div><span>Posição</span><b>${d.pos}º</b><span>${d.pts} pts</span></div><div><span>Gols</span><b>${d.art[0][1]}</b><span>${d.art[0][0]}</span></div><div><span>Assistências</span><b>${d.ass[0][1]}</b><span>${d.ass[0][0]}</span></div></div>`
 const news = (n = 10, tags = true) => d.news.slice(0, n).map((x) => `<div class="n ${x[4] ? 'lida' : ''}" onclick="this.classList.add('lida')"><span class="mut"><b class="pt">${x[1]}</b><i class="dt"></i><span class="hr2">${x[2]}</span></span><p>${x[0]}</p></div>`).join('')
 const feed = (n = 10, titulo = 'Últimas') => `<div class="panel"><div class="ph sub live">${titulo}</div><div class="nl">${news(n)}</div></div>`

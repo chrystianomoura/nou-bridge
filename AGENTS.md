@@ -6,7 +6,7 @@ Guia para qualquer agente (ou pessoa) que for trabalhar neste projeto. Leia inte
 
 - **O que é:** site para acompanhar tudo sobre o Chelsea e o Barcelona.
 - **Nome oficial:** `Nou Bridge`. `noubridge` é só o nome da pasta.
-- **Estado em 21/12/2026:** estrutura do app criada (React + Vite + Hono num Worker, ainda com dados de mentira) e protótipo desktop "Foco em notícias" pronto, com dados reais da ESPN e fotos oficiais. Falta ligar o app a dados reais. Veja "Estado do projeto".
+- **Estado em 28/12/2026:** app em React com a tela de desktop e as abas do iPhone, alimentado por um retrato dos dados da ESPN (não se atualiza sozinho). Notícias ainda inventadas. Falta ligar a dados reais. Veja "Estado do projeto".
 - **Idioma:** interface, documentação e conversa em português do Brasil.
 
 ## Como trabalhar com o dono do projeto
@@ -19,13 +19,15 @@ Guia para qualquer agente (ou pessoa) que for trabalhar neste projeto. Leia inte
 
 | Parte | Estado |
 |---|---|
-| `src/`, `worker/`, configs | Estrutura inicial. O front usa `src/data/mock.ts`. O Worker só tem `/api/health` e a rota **temporária** `/api/teste-espn` (remover quando existir a camada real da ESPN) |
-| `layouts-temporario/desktop/` | Protótipo desktop com dados reais gerados por script. **Referência visual e de dados**, ainda não portado para React |
+| `src/` | App em React. Lê `src/data/retrato.json` (**gerado**, não edite à mão) e `src/data/noticias.json` (inventadas); `src/data/mock.ts` junta os dois com os dados fixos dos clubes |
+| `worker/` | Só tem `/api/health` e a rota **temporária** `/api/teste-espn` (remover quando existir a camada real da ESPN) |
+| `layouts-temporario/desktop/` | Protótipo desktop com dados reais gerados por script. Já portado para o app; **o app é a referência visual agora**, e o `real.js` daqui ainda alimenta o retrato |
 | `public/` | Escudos, 65 fotos de jogadores, uniformes e fotos de estádio, todos locais, cada pasta com seu arquivo de créditos |
-| `scripts/` | `gerar-dados.py` (gera o `real.js` com a ESPN) e `recortar-fundo.swift` (tira fundo de fotos no macOS) |
+| `scripts/` | `gerar-dados.py` (gera o `real.js` com a ESPN), `gerar-retrato.mjs` (recorta o `real.js` para o app) e `recortar-fundo.swift` (tira fundo de fotos no macOS) |
 | Banco, Cron, notícias reais, ao vivo | Não começados |
 
 Comandos: `npm run dev` (porta 5173), `npm run build` (faz o type-check), `npm run lint`.
+O app abre em `http://localhost:5173`. Para atualizar os dados dele: `python3 scripts/gerar-dados.py && node scripts/gerar-retrato.mjs`.
 O protótipo abre em `http://localhost:5173/layouts-temporario/desktop/index.html?t=che` (ou `?t=bar`).
 
 ## Decisões fechadas
@@ -74,10 +76,15 @@ Referências, ambas **protótipos estáticos, não base de código**:
 - Fontes: Barlow (texto) e Barlow Condensed (títulos e números, muitas vezes itálico 800)
 - Chelsea: `--c:#1f5bff` `--c2:#00e1ff` `--bg:#050914` `--p:#0d1424`
 - Barça: `--c:#c8105a` `--c2:#3b6dff` `--bg:#0c0510` `--p:#1a0d1f`
-- Quatro abas: Notícias, Jogos, Temporada, Clube
-- Trocar de time muda o tema inteiro, em um toque
-- Breakpoint do protótipo: 760px
-- **Atenção no iPhone:** as abas do protótipo ficam fixas embaixo, e o Safari tem a própria barra ali. Ajustar e testar para as duas não brigarem.
+- **Mac:** tudo numa tela só, **sem abas** (pedido do dono). Três colunas que terminam na mesma altura; abaixo de 1280px a da direita desce
+- **iPhone:** quatro abas embaixo (Notícias, Jogos, Temporada, Clube)
+- Trocar de time: pelos escudos oficiais no cabeçalho (Barça à esquerda, Chelsea à direita), que mudam o tema inteiro
+- **Em qualquer confronto, o mandante fica à esquerda** (o cabeçalho não é confronto)
+- Cartão do próximo jogo: os números são da competição daquele jogo; em copa e mata-mata, "Fase" no lugar de "Posição"
+- Tabelas: o time do usuário com a cor cheia, preso ao rolar, sem borda de outra cor
+- Elenco: carrossel por número da camisa. As fotos dele não usam sombra no contorno, porque travava a rolagem
+- Breakpoint: 760px
+- **Atenção no iPhone:** as abas ficam fixas embaixo, e o Safari tem a própria barra ali. Ajustar e testar para as duas não brigarem.
 
 ## Dados e fotos (como foi feito)
 
@@ -149,6 +156,9 @@ O que se sabe:
 
 - **Qualidade do feed** é o ponto mais importante do produto: a mesma notícia publicada por vários veículos deve aparecer uma vez só, e matéria que só cita o time de passagem não deve entrar. Ainda não há solução desenhada.
 - Créditos visíveis no site (autores das fotos de estádio, CC BY-SA).
-- Portar o protótipo desktop para React e criar a versão para iPhone.
-- Trocar o `dados.js` por notícias reais (RSS) assim que a camada de notícias existir.
+- Testar no Safari do iPhone de verdade (só foi conferido em largura simulada).
+- O estado lido/não lido ainda não existe no app; entra junto com as notícias reais.
+- A tradução de "Knockout Round Playoffs" (repescagem da Champions) no `gerar-dados.py` não foi confirmada com a ESPN.
+- Trocar o `noticias.json` por notícias reais (RSS) assim que a camada de notícias existir.
+- Trocar o `retrato.json` pela camada da ESPN no Worker.
 - Uniformes são cadastro manual, uma vez por temporada.

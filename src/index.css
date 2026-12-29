@@ -46,37 +46,6 @@ button {
   color: inherit;
 }
 
-/* Recortes em diagonal e escudo do desenho Broadcast */
-.clip-logo {
-  clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%);
-}
-.clip-escudo {
-  clip-path: polygon(50% 0, 100% 16%, 100% 68%, 50% 100%, 0 68%, 0 16%);
-}
-.bug-fundo::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    115deg,
-    color-mix(in srgb, var(--c) 70%, transparent) 0 38%,
-    transparent 38% 62%,
-    color-mix(in srgb, var(--c2) 28%, transparent) 62%
-  );
-}
-.barra-news::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 20px;
-  bottom: 20px;
-  width: 4px;
-  background: var(--c2);
-  transform: skewY(-20deg);
-}
-.barra-news.lida::before {
-  background: #fff3;
-}
 @keyframes pulsar {
   50% {
     opacity: 0.25;
