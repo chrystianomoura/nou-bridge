@@ -32,6 +32,28 @@ O app abre em `http://localhost:5173`. Para atualizar os dados dele: `python3 sc
 `node scripts/testar-noticias.ts` mostra o que o filtro aceita e descarta, com o motivo. No computador o Cron não dispara sozinho; para forçar a coleta: `curl http://localhost:5173/cdn-cgi/local/scheduled`.
 O protótipo abre em `http://localhost:5173/layouts-temporario/desktop/index.html?t=che` (ou `?t=bar`).
 
+## Onde paramos (29/12/2026)
+
+A `main` tem tudo, e nada foi publicado.
+
+**Feito na última rodada:**
+
+- Notícias reais, filtradas, com leitura dentro do site ([PR 5](https://github.com/chrystianomoura/nou-bridge/pull/5)). Na lista, todas com a mesma altura; com poucas recentes, completa até 12.
+- iPhone ([PR 6](https://github.com/chrystianomoura/nou-bridge/pull/6)): abas reorganizadas, barra de vidro com o escudo do time, uniforme por setas, textos maiores que acompanham a largura da tela, elenco alinhado (duas cartas por vez abaixo de 360px) e dados do clube centralizados.
+- O iPhone foi ajustado e medido em 320, 375 e 390px **simulados**. Falta a confirmação do dono no Safari de um aparelho real, principalmente da barra de vidro e da barra do próprio Safari.
+
+**Para onde vamos** (ordem sugerida, o dono ainda não decidiu):
+
+1. Conferir o app no iPhone de verdade e ajustar o que aparecer.
+2. Marcar o que já foi lido (notícia aberta fica apagada; primeiro no navegador, depois sincronizado com a chave do dono no D1).
+3. Publicar na Cloudflare (só com autorização). Antes: créditos visíveis das fotos de estádio e remover a rota `/api/teste-espn`. Depois: medir o tempo da coleta no plano grátis e testar Trivela e Sky a partir do Worker.
+4. Trocar o `retrato.json` pela ESPN no Worker, para jogos, tabelas e elenco se atualizarem sozinhos.
+5. Placar ao vivo (o cartão volta à aba Jogos quando existir).
+
+O filtro de notícias fica como está por uma ou duas semanas de uso; o dono anota o que incomodar.
+
+**Para testar no iPhone:** `npm run dev -- --host`, com o aparelho no mesmo Wi-Fi, abrindo `http://<IP do Mac>:5173` (`ipconfig getifaddr en0` mostra o IP).
+
 ## Decisões fechadas
 
 Não reabra sem um motivo novo ou sem o dono pedir.
@@ -172,6 +194,7 @@ O que se sabe:
 - Créditos visíveis no site (autores das fotos de estádio, CC BY-SA).
 - Testar no Safari do iPhone de verdade (só foi conferido em largura simulada).
 - O estado lido/não lido ainda não existe no app.
+- A campanha na aba Jogos (e no Mac) é sempre a da liga, mesmo quando o próximo jogo é de copa ou Champions.
 - A tradução de "Knockout Round Playoffs" (repescagem da Champions) no `gerar-dados.py` não foi confirmada com a ESPN.
 - Na primeira publicação, medir se a coleta cabe no tempo de processamento do plano grátis; se não, dividir por time.
 - Trocar o `retrato.json` pela camada da ESPN no Worker.
