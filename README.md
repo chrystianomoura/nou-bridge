@@ -4,7 +4,7 @@ Tudo sobre o **Chelsea** e o **Barcelona** num site só.
 
 O nome junta os dois estádios, **Camp Nou** e **Stamford Bridge**. E *nou* significa "novo" em catalão, então também se lê como "ponte nova": uma ponte entre os dois times.
 
-> **Estado atual (21/12/2026):** estrutura do app criada e protótipo desktop pronto com dados reais da ESPN e fotos oficiais. O app ainda usa dados de mentira; ligar tudo a dados reais é a próxima fase.
+> **Estado atual (28/12/2026):** o app em React já tem a tela de desktop e as abas do iPhone, com um retrato dos dados da ESPN tirado nesta data. Ele ainda não se atualiza sozinho, e as notícias são inventadas. Ligar tudo a dados reais é a próxima fase.
 
 ## Por que este projeto existe
 
@@ -16,7 +16,7 @@ A ideia é simples: abrir **um** site, todo dia, e saber tudo sobre o Chelsea ou
 
 ## O que ele vai ter
 
-O site tem quatro abas, e um botão que troca Chelsea ↔ Barça em um toque.
+Os escudos no topo trocam Chelsea ↔ Barça em um toque. No **Mac** tudo cabe numa tela só, sem abas. No **iPhone** o conteúdo se divide em quatro abas.
 
 | Aba | Conteúdo |
 |---|---|
@@ -45,7 +45,10 @@ Ganhou porque é **rápido de entender e funciona**: em um segundo dá para ver 
 
 - Fundo escuro, com a cor do time no destaque (azul e ciano no Chelsea, magenta e azul no Barça)
 - Tipografia [Barlow e Barlow Condensed](https://fonts.google.com/specimen/Barlow+Condensed)
-- Próximo jogo em formato de "placar de TV", com as notícias em "Últimas"
+- Próximo jogo em formato de "placar de TV", com o mandante à esquerda e os números da competição daquele jogo
+- O seu time aparece destacado nas tabelas e continua à vista quando você rola
+
+Para ver o app: `npm run dev` e abra `http://localhost:5173`.
 
 Para ver os protótipos:
 
@@ -115,6 +118,7 @@ Um de cada vez, nesta ordem:
 - [x] Criar a estrutura do projeto com o design Broadcast e as 4 abas
 - [x] Protótipo desktop "Foco em notícias" com dados reais, fotos oficiais, uniformes e estádios
 - [x] Confirmar que a ESPN responde a partir de um Cloudflare Worker
+- [x] Levar o protótipo para React, no desktop e no iPhone
 - [ ] Notícias reais, com lido/não lido
 - [ ] Placar ao vivo, artilheiros e tabelas
 - [ ] Aba Clube
