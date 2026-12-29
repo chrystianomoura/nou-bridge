@@ -1,0 +1,1468 @@
+{
+ "che": {
+  "meId": 363,
+  "advId": "373",
+  "adv": "Ipswich",
+  "dia": "QUA",
+  "data": "30 DEZ",
+  "hora": "17:15",
+  "est": "Portman Road",
+  "ligaProx": "Premier League",
+  "pos": 8,
+  "pts": 26,
+  "jogosLiga": 17,
+  "rec": [
+   8,
+   2,
+   7
+  ],
+  "nums": [
+   [
+    "Gols marcados",
+    "33"
+   ],
+   [
+    "Gols sofridos",
+    "30"
+   ],
+   [
+    "Em casa",
+    "5V 1E 3D"
+   ],
+   [
+    "Fora de casa",
+    "3V 1E 4D"
+   ]
+  ],
+  "comp": [
+   [
+    "Premier League",
+    "8º lugar",
+    "Em disputa"
+   ],
+   [
+    "FA Cup",
+    "3ª fase",
+    "Em disputa"
+   ],
+   [
+    "EFL Cup",
+    "Oitavas de final",
+    "Eliminado"
+   ]
+  ],
+  "artilheiro": [
+   "João Pedro",
+   8,
+   null
+  ],
+  "assistente": [
+   "Pedro Neto",
+   5,
+   null
+  ],
+  "res": [
+   [
+    "Coventry",
+    "1 – 3",
+    "V",
+    "Premier League",
+    "27 DEZ",
+    "F"
+   ],
+   [
+    "Aston Villa",
+    "0 – 2",
+    "D",
+    "Premier League",
+    "21 DEZ",
+    "C"
+   ],
+   [
+    "Man City",
+    "3 – 3",
+    "E",
+    "Premier League",
+    "12 DEZ",
+    "F"
+   ],
+   [
+    "Liverpool",
+    "3 – 0",
+    "V",
+    "Premier League",
+    "5 DEZ",
+    "C"
+   ]
+  ],
+  "prox": [
+   [
+    "Ipswich",
+    "Premier League",
+    "QUA 30 DEZ · 17:15",
+    "F"
+   ],
+   [
+    "Newcastle",
+    "Premier League",
+    "DOM 3 JAN · 11:00",
+    "C"
+   ],
+   [
+    "C Palace",
+    "Premier League",
+    "QUA 6 JAN · 16:30",
+    "F"
+   ]
+  ],
+  "competicoes": [
+   {
+    "nome": "Premier League",
+    "artilheiros": [
+     {
+      "nome": "João Pedro",
+      "total": 8,
+      "foto": "/jogadores/joao-pedro-rec.png"
+     },
+     {
+      "nome": "Morgan Rogers",
+      "total": 6,
+      "foto": "/jogadores/morgan-rogers-rec.png"
+     },
+     {
+      "nome": "Cole Palmer",
+      "total": 4,
+      "foto": "/jogadores/cole-palmer-rec.png"
+     }
+    ],
+    "assistencias": [
+     {
+      "nome": "Pedro Neto",
+      "total": 5,
+      "foto": "/jogadores/pedro-neto-rec.png"
+     },
+     {
+      "nome": "Cole Palmer",
+      "total": 4,
+      "foto": "/jogadores/cole-palmer-rec.png"
+     },
+     {
+      "nome": "Morgan Rogers",
+      "total": 3,
+      "foto": "/jogadores/morgan-rogers-rec.png"
+     }
+    ],
+    "tabela": [
+     {
+      "pos": 1,
+      "nome": "Arsenal",
+      "jogos": 17,
+      "pontos": 38,
+      "id": "359"
+     },
+     {
+      "pos": 2,
+      "nome": "Man City",
+      "jogos": 17,
+      "pontos": 34,
+      "id": "382"
+     },
+     {
+      "pos": 3,
+      "nome": "Brighton",
+      "jogos": 17,
+      "pontos": 33,
+      "id": "331"
+     },
+     {
+      "pos": 4,
+      "nome": "Liverpool",
+      "jogos": 17,
+      "pontos": 30,
+      "id": "364"
+     },
+     {
+      "pos": 5,
+      "nome": "Aston Villa",
+      "jogos": 17,
+      "pontos": 28,
+      "id": "362"
+     },
+     {
+      "pos": 6,
+      "nome": "Leeds",
+      "jogos": 17,
+      "pontos": 27,
+      "id": "357"
+     },
+     {
+      "pos": 7,
+      "nome": "Brentford",
+      "jogos": 17,
+      "pontos": 26,
+      "id": "337"
+     },
+     {
+      "pos": 8,
+      "nome": "Chelsea",
+      "jogos": 17,
+      "pontos": 26,
+      "id": "363"
+     },
+     {
+      "pos": 9,
+      "nome": "Hull",
+      "jogos": 17,
+      "pontos": 25,
+      "id": "306"
+     },
+     {
+      "pos": 10,
+      "nome": "Newcastle",
+      "jogos": 17,
+      "pontos": 25,
+      "id": "361"
+     },
+     {
+      "pos": 11,
+      "nome": "Spurs",
+      "jogos": 17,
+      "pontos": 23,
+      "id": "367"
+     },
+     {
+      "pos": 12,
+      "nome": "Bournemouth",
+      "jogos": 17,
+      "pontos": 23,
+      "id": "349"
+     },
+     {
+      "pos": 13,
+      "nome": "Nottm Forest",
+      "jogos": 17,
+      "pontos": 18,
+      "id": "393"
+     },
+     {
+      "pos": 14,
+      "nome": "Everton",
+      "jogos": 17,
+      "pontos": 18,
+      "id": "368"
+     },
+     {
+      "pos": 15,
+      "nome": "Sunderland",
+      "jogos": 17,
+      "pontos": 17,
+      "id": "366"
+     },
+     {
+      "pos": 16,
+      "nome": "Coventry",
+      "jogos": 17,
+      "pontos": 16,
+      "id": "388"
+     },
+     {
+      "pos": 17,
+      "nome": "Man Utd",
+      "jogos": 17,
+      "pontos": 14,
+      "id": "360"
+     },
+     {
+      "pos": 18,
+      "nome": "Fulham",
+      "jogos": 17,
+      "pontos": 13,
+      "id": "370"
+     },
+     {
+      "pos": 19,
+      "nome": "C Palace",
+      "jogos": 17,
+      "pontos": 13,
+      "id": "384"
+     },
+     {
+      "pos": 20,
+      "nome": "Ipswich",
+      "jogos": 17,
+      "pontos": 13,
+      "id": "373"
+     }
+    ],
+    "fases": [],
+    "status": [],
+    "mata": null
+   },
+   {
+    "nome": "FA Cup",
+    "artilheiros": [],
+    "assistencias": [],
+    "tabela": null,
+    "fases": [
+     {
+      "f": "3ª fase",
+      "advId": "360",
+      "adv": "Man Utd",
+      "pl": null,
+      "r": null,
+      "pen": null,
+      "data": "DOM 10 JAN · 13:30",
+      "casa": "C"
+     }
+    ],
+    "status": [
+     "Em disputa",
+     "3ª fase"
+    ],
+    "mata": null
+   },
+   {
+    "nome": "EFL Cup",
+    "artilheiros": [
+     {
+      "nome": "Danny Welbeck",
+      "total": 3,
+      "foto": "/jogadores/danny-welbeck-rec.png"
+     },
+     {
+      "nome": "Cole Palmer",
+      "total": 2,
+      "foto": "/jogadores/cole-palmer-rec.png"
+     },
+     {
+      "nome": "Morgan Rogers",
+      "total": 1,
+      "foto": "/jogadores/morgan-rogers-rec.png"
+     }
+    ],
+    "assistencias": [
+     {
+      "nome": "Morgan Rogers",
+      "total": 3,
+      "foto": "/jogadores/morgan-rogers-rec.png"
+     },
+     {
+      "nome": "Malo Gusto",
+      "total": 1,
+      "foto": "/jogadores/malo-gusto-rec.png"
+     },
+     {
+      "nome": "Valentín Barco",
+      "total": 1,
+      "foto": "/jogadores/valentin-barco-rec.png"
+     }
+    ],
+    "tabela": null,
+    "fases": [
+     {
+      "f": "2ª fase",
+      "advId": "301",
+      "adv": "Luton",
+      "pl": "2 – 0",
+      "r": "V",
+      "pen": null,
+      "data": "27 AGO",
+      "casa": "C"
+     },
+     {
+      "f": "3ª fase",
+      "advId": "357",
+      "adv": "Leeds",
+      "pl": "6 – 3",
+      "r": "V",
+      "pen": null,
+      "data": "9 SET",
+      "casa": "C"
+     },
+     {
+      "f": "Oitavas de final",
+      "advId": "364",
+      "adv": "Liverpool",
+      "pl": "1 – 1",
+      "r": "D",
+      "pen": "Pênaltis 6 – 5",
+      "data": "28 OUT",
+      "casa": "F"
+     }
+    ],
+    "status": [
+     "Eliminado",
+     "Oitavas de final"
+    ],
+    "mata": null
+   }
+  ],
+  "elenco": [
+   {
+    "numero": 1,
+    "nome": "Emiliano Martínez",
+    "posicao": "Goleiro",
+    "foto": "/jogadores/emiliano-martinez-rec.png"
+   },
+   {
+    "numero": 2,
+    "nome": "Marco Palestra",
+    "posicao": "Defensor",
+    "foto": "/jogadores/marco-palestra-rec.png"
+   },
+   {
+    "numero": 3,
+    "nome": "Wesley Fofana",
+    "posicao": "Defensor",
+    "foto": "/jogadores/wesley-fofana-rec.png"
+   },
+   {
+    "numero": 4,
+    "nome": "Valentín Barco",
+    "posicao": "Meia",
+    "foto": "/jogadores/valentin-barco-rec.png"
+   },
+   {
+    "numero": 5,
+    "nome": "Maxence Lacroix",
+    "posicao": "Defensor",
+    "foto": "/jogadores/maxence-lacroix-rec.png"
+   },
+   {
+    "numero": 6,
+    "nome": "Levi Colwill",
+    "posicao": "Defensor",
+    "foto": "/jogadores/levi-colwill-rec.png"
+   },
+   {
+    "numero": 7,
+    "nome": "Pedro Neto",
+    "posicao": "Atacante",
+    "foto": "/jogadores/pedro-neto-rec.png"
+   },
+   {
+    "numero": 9,
+    "nome": "João Pedro",
+    "posicao": "Atacante",
+    "foto": "/jogadores/joao-pedro-rec.png"
+   },
+   {
+    "numero": 10,
+    "nome": "Cole Palmer",
+    "posicao": "Meia",
+    "foto": "/jogadores/cole-palmer-rec.png"
+   },
+   {
+    "numero": 11,
+    "nome": "Jamie Gittens",
+    "posicao": "Atacante",
+    "foto": "/jogadores/jamie-gittens-rec.png"
+   },
+   {
+    "numero": 14,
+    "nome": "Jordan Henderson",
+    "posicao": "Meia",
+    "foto": "/jogadores/jordan-henderson-rec.png"
+   },
+   {
+    "numero": 17,
+    "nome": "Morgan Rogers",
+    "posicao": "Meia",
+    "foto": "/jogadores/morgan-rogers-rec.png"
+   },
+   {
+    "numero": 18,
+    "nome": "Danny Welbeck",
+    "posicao": "Atacante",
+    "foto": "/jogadores/danny-welbeck-rec.png"
+   },
+   {
+    "numero": 21,
+    "nome": "Jorrel Hato",
+    "posicao": "Defensor",
+    "foto": "/jogadores/jorrel-hato-rec.png"
+   },
+   {
+    "numero": 22,
+    "nome": "Emmanuel Emegha",
+    "posicao": "Atacante",
+    "foto": "/jogadores/emmanuel-emegha-rec.png"
+   },
+   {
+    "numero": 23,
+    "nome": "Geovany Quenda",
+    "posicao": "Meia",
+    "foto": "/jogadores/geovany-quenda-rec.png"
+   },
+   {
+    "numero": 24,
+    "nome": "Reece James",
+    "posicao": "Defensor",
+    "foto": "/jogadores/reece-james-rec.png"
+   },
+   {
+    "numero": 25,
+    "nome": "Moisés Caicedo",
+    "posicao": "Meia",
+    "foto": "/jogadores/moises-caicedo-rec.png"
+   },
+   {
+    "numero": 27,
+    "nome": "Malo Gusto",
+    "posicao": "Defensor",
+    "foto": "/jogadores/malo-gusto-rec.png"
+   },
+   {
+    "numero": 28,
+    "nome": "Teddy Sharman-Lowe",
+    "posicao": "Goleiro",
+    "foto": "/jogadores/teddy-sharman-lowe-rec.png"
+   },
+   {
+    "numero": 29,
+    "nome": "Pep Chavarría",
+    "posicao": "Defensor",
+    "foto": "/jogadores/pep-chavarria-rec.png"
+   },
+   {
+    "numero": 30,
+    "nome": "Aaron Anselmino",
+    "posicao": "Defensor",
+    "foto": "/jogadores/aaron-anselmino-rec.png"
+   },
+   {
+    "numero": 31,
+    "nome": "Reggie Watson",
+    "posicao": "Meia",
+    "foto": "/jogadores/reggie-watson-rec.png"
+   },
+   {
+    "numero": 32,
+    "nome": "Mahdi Nicoll-Jazuli",
+    "posicao": "Meia",
+    "foto": "/jogadores/mahdi-nicoll-jazuli-rec.png"
+   },
+   {
+    "numero": 34,
+    "nome": "Josh Acheampong",
+    "posicao": "Defensor",
+    "foto": "/jogadores/josh-acheampong-rec.png"
+   },
+   {
+    "numero": 37,
+    "nome": "Olutayo Subuloye",
+    "posicao": "Defensor",
+    "foto": "/jogadores/olutayo-subuloye-rec.png"
+   },
+   {
+    "numero": 39,
+    "nome": "Mike Penders",
+    "posicao": "Goleiro",
+    "foto": "/jogadores/mike-penders-rec.png"
+   },
+   {
+    "numero": 41,
+    "nome": "Estêvão",
+    "posicao": "Atacante",
+    "foto": "/jogadores/estevao-rec.png"
+   },
+   {
+    "numero": 44,
+    "nome": "Gaga Slonina",
+    "posicao": "Goleiro",
+    "foto": "/jogadores/gaga-slonina-rec.png"
+   },
+   {
+    "numero": 45,
+    "nome": "Romeo Lavia",
+    "posicao": "Meia",
+    "foto": "/jogadores/romeo-lavia-rec.png"
+   }
+  ]
+ },
+ "bar": {
+  "meId": 83,
+  "advId": "88",
+  "adv": "Espanyol",
+  "dia": "SÁB",
+  "data": "2 JAN",
+  "hora": "17:00",
+  "est": "RCDE Stadium",
+  "ligaProx": "La Liga",
+  "pos": 1,
+  "pts": 51,
+  "jogosLiga": 18,
+  "rec": [
+   17,
+   0,
+   1
+  ],
+  "nums": [
+   [
+    "Gols marcados",
+    "71"
+   ],
+   [
+    "Gols sofridos",
+    "18"
+   ],
+   [
+    "Em casa",
+    "9V 0E 1D"
+   ],
+   [
+    "Fora de casa",
+    "8V 0E 0D"
+   ]
+  ],
+  "comp": [
+   [
+    "La Liga",
+    "1º lugar",
+    "Em disputa"
+   ],
+   [
+    "Champions League",
+    "2º lugar",
+    "Em disputa"
+   ],
+   [
+    "Copa del Rey",
+    "Oitavas de final",
+    "Em disputa"
+   ],
+   [
+    "Supercopa",
+    "Semifinal",
+    "Em disputa"
+   ]
+  ],
+  "artilheiro": [
+   "Raphinha",
+   24,
+   null
+  ],
+  "assistente": [
+   "Lamine Yamal",
+   11,
+   null
+  ],
+  "res": [
+   [
+    "Real Sociedad",
+    "3 – 0",
+    "V",
+    "La Liga",
+    "19 DEZ",
+    "C"
+   ],
+   [
+    "Real Zaragoza",
+    "0 – 3",
+    "V",
+    "Copa del Rey",
+    "15 DEZ",
+    "F"
+   ],
+   [
+    "Málaga",
+    "0 – 6",
+    "V",
+    "La Liga",
+    "12 DEZ",
+    "F"
+   ],
+   [
+    "Man City",
+    "2 – 1",
+    "V",
+    "Champions League",
+    "8 DEZ",
+    "C"
+   ]
+  ],
+  "prox": [
+   [
+    "Espanyol",
+    "La Liga",
+    "SÁB 2 JAN · 17:00",
+    "F"
+   ],
+   [
+    "Gijón",
+    "Copa del Rey",
+    "QUI 7 JAN · 17:00",
+    "F"
+   ],
+   [
+    "Osasuna",
+    "La Liga",
+    "DOM 10 JAN · 17:00",
+    "F"
+   ]
+  ],
+  "competicoes": [
+   {
+    "nome": "La Liga",
+    "artilheiros": [
+     {
+      "nome": "Raphinha",
+      "total": 24,
+      "foto": "/jogadores/raphinha-rec.png"
+     },
+     {
+      "nome": "Lamine Yamal",
+      "total": 12,
+      "foto": "/jogadores/lamine-yamal-rec.png"
+     },
+     {
+      "nome": "Fermín López",
+      "total": 10,
+      "foto": "/jogadores/fermin-lopez-rec.png"
+     }
+    ],
+    "assistencias": [
+     {
+      "nome": "Lamine Yamal",
+      "total": 11,
+      "foto": "/jogadores/lamine-yamal-rec.png"
+     },
+     {
+      "nome": "Fermín López",
+      "total": 6,
+      "foto": "/jogadores/fermin-lopez-rec.png"
+     },
+     {
+      "nome": "Anthony Gordon",
+      "total": 5,
+      "foto": "/jogadores/anthony-gordon-rec.png"
+     }
+    ],
+    "tabela": [
+     {
+      "pos": 1,
+      "nome": "Barcelona",
+      "jogos": 18,
+      "pontos": 51,
+      "id": "83"
+     },
+     {
+      "pos": 2,
+      "nome": "Real Madrid",
+      "jogos": 18,
+      "pontos": 43,
+      "id": "86"
+     },
+     {
+      "pos": 3,
+      "nome": "Atlético",
+      "jogos": 18,
+      "pontos": 38,
+      "id": "1068"
+     },
+     {
+      "pos": 4,
+      "nome": "Betis",
+      "jogos": 17,
+      "pontos": 31,
+      "id": "244"
+     },
+     {
+      "pos": 5,
+      "nome": "Sevilla",
+      "jogos": 17,
+      "pontos": 29,
+      "id": "243"
+     },
+     {
+      "pos": 6,
+      "nome": "Athletic",
+      "jogos": 17,
+      "pontos": 27,
+      "id": "93"
+     },
+     {
+      "pos": 7,
+      "nome": "Villarreal",
+      "jogos": 17,
+      "pontos": 27,
+      "id": "102"
+     },
+     {
+      "pos": 8,
+      "nome": "Real Sociedad",
+      "jogos": 18,
+      "pontos": 25,
+      "id": "89"
+     },
+     {
+      "pos": 9,
+      "nome": "Alavés",
+      "jogos": 17,
+      "pontos": 24,
+      "id": "96"
+     },
+     {
+      "pos": 10,
+      "nome": "Espanyol",
+      "jogos": 17,
+      "pontos": 21,
+      "id": "88"
+     },
+     {
+      "pos": 11,
+      "nome": "Rayo",
+      "jogos": 17,
+      "pontos": 21,
+      "id": "101"
+     },
+     {
+      "pos": 12,
+      "nome": "Racing",
+      "jogos": 17,
+      "pontos": 21,
+      "id": "87"
+     },
+     {
+      "pos": 13,
+      "nome": "Deportivo",
+      "jogos": 17,
+      "pontos": 19,
+      "id": "90"
+     },
+     {
+      "pos": 14,
+      "nome": "Osasuna",
+      "jogos": 17,
+      "pontos": 19,
+      "id": "97"
+     },
+     {
+      "pos": 15,
+      "nome": "Valencia",
+      "jogos": 17,
+      "pontos": 17,
+      "id": "94"
+     },
+     {
+      "pos": 16,
+      "nome": "Getafe",
+      "jogos": 17,
+      "pontos": 16,
+      "id": "2922"
+     },
+     {
+      "pos": 17,
+      "nome": "Celta Vigo",
+      "jogos": 17,
+      "pontos": 14,
+      "id": "85"
+     },
+     {
+      "pos": 18,
+      "nome": "Levante",
+      "jogos": 17,
+      "pontos": 13,
+      "id": "1538"
+     },
+     {
+      "pos": 19,
+      "nome": "Elche",
+      "jogos": 17,
+      "pontos": 12,
+      "id": "3751"
+     },
+     {
+      "pos": 20,
+      "nome": "Málaga",
+      "jogos": 17,
+      "pontos": 5,
+      "id": "99"
+     }
+    ],
+    "fases": [],
+    "status": [],
+    "mata": null
+   },
+   {
+    "nome": "Champions League",
+    "artilheiros": [
+     {
+      "nome": "Raphinha",
+      "total": 5,
+      "foto": "/jogadores/raphinha-rec.png"
+     },
+     {
+      "nome": "Anthony Gordon",
+      "total": 3,
+      "foto": "/jogadores/anthony-gordon-rec.png"
+     },
+     {
+      "nome": "Karim Adeyemi",
+      "total": 3,
+      "foto": "/jogadores/karim-adeyemi-rec.png"
+     }
+    ],
+    "assistencias": [
+     {
+      "nome": "Lamine Yamal",
+      "total": 4,
+      "foto": "/jogadores/lamine-yamal-rec.png"
+     },
+     {
+      "nome": "Dani Olmo",
+      "total": 2,
+      "foto": "/jogadores/dani-olmo-rec.png"
+     },
+     {
+      "nome": "Fermín López",
+      "total": 2,
+      "foto": "/jogadores/fermin-lopez-rec.png"
+     }
+    ],
+    "tabela": [
+     {
+      "pos": 1,
+      "nome": "Real Madrid",
+      "jogos": 6,
+      "pontos": 18,
+      "id": "86"
+     },
+     {
+      "pos": 2,
+      "nome": "Barcelona",
+      "jogos": 6,
+      "pontos": 15,
+      "id": "83"
+     },
+     {
+      "pos": 3,
+      "nome": "PSG",
+      "jogos": 6,
+      "pontos": 14,
+      "id": "160"
+     },
+     {
+      "pos": 4,
+      "nome": "Como",
+      "jogos": 6,
+      "pontos": 13,
+      "id": "2572"
+     },
+     {
+      "pos": 5,
+      "nome": "Betis",
+      "jogos": 6,
+      "pontos": 13,
+      "id": "244"
+     },
+     {
+      "pos": 6,
+      "nome": "Dortmund",
+      "jogos": 6,
+      "pontos": 13,
+      "id": "124"
+     },
+     {
+      "pos": 7,
+      "nome": "Liverpool",
+      "jogos": 6,
+      "pontos": 12,
+      "id": "364"
+     },
+     {
+      "pos": 8,
+      "nome": "Sporting",
+      "jogos": 6,
+      "pontos": 11,
+      "id": "2250"
+     },
+     {
+      "pos": 9,
+      "nome": "Arsenal",
+      "jogos": 6,
+      "pontos": 11,
+      "id": "359"
+     },
+     {
+      "pos": 10,
+      "nome": "Aston Villa",
+      "jogos": 6,
+      "pontos": 10,
+      "id": "362"
+     },
+     {
+      "pos": 11,
+      "nome": "Man City",
+      "jogos": 6,
+      "pontos": 10,
+      "id": "382"
+     },
+     {
+      "pos": 12,
+      "nome": "Galatasaray",
+      "jogos": 6,
+      "pontos": 10,
+      "id": "432"
+     },
+     {
+      "pos": 13,
+      "nome": "Inter Milan",
+      "jogos": 6,
+      "pontos": 9,
+      "id": "110"
+     },
+     {
+      "pos": 14,
+      "nome": "FC Porto",
+      "jogos": 6,
+      "pontos": 9,
+      "id": "437"
+     },
+     {
+      "pos": 15,
+      "nome": "Club Brugge",
+      "jogos": 6,
+      "pontos": 9,
+      "id": "570"
+     },
+     {
+      "pos": 16,
+      "nome": "Villarreal",
+      "jogos": 6,
+      "pontos": 9,
+      "id": "102"
+     },
+     {
+      "pos": 17,
+      "nome": "Fenerbahce",
+      "jogos": 6,
+      "pontos": 9,
+      "id": "436"
+     },
+     {
+      "pos": 18,
+      "nome": "Bayern",
+      "jogos": 6,
+      "pontos": 8,
+      "id": "132"
+     },
+     {
+      "pos": 19,
+      "nome": "Atlético",
+      "jogos": 6,
+      "pontos": 8,
+      "id": "1068"
+     },
+     {
+      "pos": 20,
+      "nome": "Man Utd",
+      "jogos": 6,
+      "pontos": 8,
+      "id": "360"
+     },
+     {
+      "pos": 21,
+      "nome": "Shakhtar",
+      "jogos": 6,
+      "pontos": 7,
+      "id": "493"
+     },
+     {
+      "pos": 22,
+      "nome": "LASK Linz",
+      "jogos": 6,
+      "pontos": 7,
+      "id": "4411"
+     },
+     {
+      "pos": 23,
+      "nome": "Stuttgart",
+      "jogos": 6,
+      "pontos": 7,
+      "id": "134"
+     },
+     {
+      "pos": 24,
+      "nome": "Viking FK",
+      "jogos": 6,
+      "pontos": 7,
+      "id": "510"
+     },
+     {
+      "pos": 25,
+      "nome": "Napoli",
+      "jogos": 6,
+      "pontos": 7,
+      "id": "114"
+     },
+     {
+      "pos": 26,
+      "nome": "RB Leipzig",
+      "jogos": 6,
+      "pontos": 7,
+      "id": "11420"
+     },
+     {
+      "pos": 27,
+      "nome": "Lille",
+      "jogos": 6,
+      "pontos": 7,
+      "id": "166"
+     },
+     {
+      "pos": 28,
+      "nome": "Bodo/Glimt",
+      "jogos": 6,
+      "pontos": 7,
+      "id": "2980"
+     },
+     {
+      "pos": 29,
+      "nome": "AS Roma",
+      "jogos": 6,
+      "pontos": 6,
+      "id": "104"
+     },
+     {
+      "pos": 30,
+      "nome": "Lens",
+      "jogos": 6,
+      "pontos": 6,
+      "id": "175"
+     },
+     {
+      "pos": 31,
+      "nome": "PSV",
+      "jogos": 6,
+      "pontos": 5,
+      "id": "148"
+     },
+     {
+      "pos": 32,
+      "nome": "Slavia Prague",
+      "jogos": 6,
+      "pontos": 4,
+      "id": "494"
+     },
+     {
+      "pos": 33,
+      "nome": "AEK Athens",
+      "jogos": 6,
+      "pontos": 4,
+      "id": "887"
+     },
+     {
+      "pos": 34,
+      "nome": "Feyenoord",
+      "jogos": 6,
+      "pontos": 3,
+      "id": "142"
+     },
+     {
+      "pos": 35,
+      "nome": "Sabah",
+      "jogos": 6,
+      "pontos": 3,
+      "id": "21922"
+     },
+     {
+      "pos": 36,
+      "nome": "S Bratislava",
+      "jogos": 6,
+      "pontos": 0,
+      "id": "521"
+     }
+    ],
+    "fases": [],
+    "status": [],
+    "mata": null
+   },
+   {
+    "nome": "Copa del Rey",
+    "artilheiros": [
+     {
+      "nome": "Gabriel Jesus",
+      "total": 2,
+      "foto": "/jogadores/gabriel-jesus-rec.png"
+     },
+     {
+      "nome": "Karim Adeyemi",
+      "total": 1,
+      "foto": "/jogadores/karim-adeyemi-rec.png"
+     }
+    ],
+    "assistencias": [
+     {
+      "nome": "João Cancelo",
+      "total": 3,
+      "foto": "/jogadores/joao-cancelo-rec.png"
+     }
+    ],
+    "tabela": null,
+    "fases": [
+     {
+      "f": "16 avos de final",
+      "advId": "91",
+      "adv": "Real Zaragoza",
+      "pl": "0 – 3",
+      "r": "V",
+      "pen": null,
+      "data": "15 DEZ",
+      "casa": "F"
+     },
+     {
+      "f": "Oitavas de final",
+      "advId": "3788",
+      "adv": "Gijón",
+      "pl": null,
+      "r": null,
+      "pen": null,
+      "data": "QUI 7 JAN · 17:00",
+      "casa": "F"
+     }
+    ],
+    "status": [
+     "Em disputa",
+     "Oitavas de final"
+    ],
+    "mata": null
+   },
+   {
+    "nome": "Supercopa",
+    "artilheiros": [],
+    "assistencias": [],
+    "tabela": null,
+    "fases": [
+     {
+      "f": "Semifinal",
+      "advId": "1068",
+      "adv": "Atlético",
+      "pl": null,
+      "r": null,
+      "pen": null,
+      "data": "TER 2 FEV · 16:00",
+      "casa": "C"
+     }
+    ],
+    "status": [
+     "Em disputa",
+     "Semifinal"
+    ],
+    "mata": null
+   }
+  ],
+  "elenco": [
+   {
+    "numero": 1,
+    "nome": "Joan García",
+    "posicao": "Goleiro",
+    "foto": "/jogadores/joan-garcia-rec.png"
+   },
+   {
+    "numero": 2,
+    "nome": "João Cancelo",
+    "posicao": "Defensor",
+    "foto": "/jogadores/joao-cancelo-rec.png"
+   },
+   {
+    "numero": 3,
+    "nome": "Alejandro Balde",
+    "posicao": "Defensor",
+    "foto": "/jogadores/alejandro-balde-rec.png"
+   },
+   {
+    "numero": 4,
+    "nome": "Brian Fariñas",
+    "posicao": "Meia",
+    "foto": "/jogadores/brian-farinas-rec.png"
+   },
+   {
+    "numero": 5,
+    "nome": "Pau Cubarsí",
+    "posicao": "Defensor",
+    "foto": "/jogadores/pau-cubarsi-rec.png"
+   },
+   {
+    "numero": 6,
+    "nome": "Gavi",
+    "posicao": "Meia",
+    "foto": "/jogadores/gavi-rec.png"
+   },
+   {
+    "numero": 7,
+    "nome": "Fermín López",
+    "posicao": "Meia",
+    "foto": "/jogadores/fermin-lopez-rec.png"
+   },
+   {
+    "numero": 8,
+    "nome": "Pedri",
+    "posicao": "Meia",
+    "foto": "/jogadores/pedri-rec.png"
+   },
+   {
+    "numero": 9,
+    "nome": "Gabriel Jesus",
+    "posicao": "Atacante",
+    "foto": "/jogadores/gabriel-jesus-rec.png"
+   },
+   {
+    "numero": 10,
+    "nome": "Lamine Yamal",
+    "posicao": "Atacante",
+    "foto": "/jogadores/lamine-yamal-rec.png"
+   },
+   {
+    "numero": 11,
+    "nome": "Raphinha",
+    "posicao": "Atacante",
+    "foto": "/jogadores/raphinha-rec.png"
+   },
+   {
+    "numero": 12,
+    "nome": "Xavi Espart",
+    "posicao": "Defensor",
+    "foto": "/jogadores/xavi-espart-rec.png"
+   },
+   {
+    "numero": 13,
+    "nome": "Wojciech Szczesny",
+    "posicao": "Goleiro",
+    "foto": "/jogadores/wojciech-szczesny-rec.png"
+   },
+   {
+    "numero": 14,
+    "nome": "Karim Adeyemi",
+    "posicao": "Atacante",
+    "foto": "/jogadores/karim-adeyemi-rec.png"
+   },
+   {
+    "numero": 15,
+    "nome": "Andreas Christensen",
+    "posicao": "Defensor",
+    "foto": "/jogadores/andreas-christensen-rec.png"
+   },
+   {
+    "numero": 16,
+    "nome": "Rodri",
+    "posicao": "Meia",
+    "foto": "/jogadores/rodri-rec.png"
+   },
+   {
+    "numero": 17,
+    "nome": "Anthony Gordon",
+    "posicao": "Atacante",
+    "foto": "/jogadores/anthony-gordon-rec.png"
+   },
+   {
+    "numero": 18,
+    "nome": "Gerard Martín",
+    "posicao": "Defensor",
+    "foto": "/jogadores/gerard-martin-rec.png"
+   },
+   {
+    "numero": 19,
+    "nome": "Roony Bardghji",
+    "posicao": "Atacante",
+    "foto": "/jogadores/roony-bardghji-rec.png"
+   },
+   {
+    "numero": 20,
+    "nome": "Dani Olmo",
+    "posicao": "Meia",
+    "foto": "/jogadores/dani-olmo-rec.png"
+   },
+   {
+    "numero": 21,
+    "nome": "Frenkie de Jong",
+    "posicao": "Meia",
+    "foto": "/jogadores/frenkie-de-jong-rec.png"
+   },
+   {
+    "numero": 22,
+    "nome": "Marc Bernal",
+    "posicao": "Meia",
+    "foto": "/jogadores/marc-bernal-rec.png"
+   },
+   {
+    "numero": 23,
+    "nome": "Jules Koundé",
+    "posicao": "Defensor",
+    "foto": "/jogadores/jules-kounde-rec.png"
+   },
+   {
+    "numero": 24,
+    "nome": "Eric García",
+    "posicao": "Defensor",
+    "foto": "/jogadores/eric-garcia-rec.png"
+   },
+   {
+    "numero": 25,
+    "nome": "Dominik Livakovic",
+    "posicao": "Goleiro",
+    "foto": "/jogadores/dominik-livakovic-rec.png"
+   },
+   {
+    "numero": 27,
+    "nome": "Jesse Bisiwu",
+    "posicao": "Atacante",
+    "foto": "/jogadores/jesse-bisiwu-rec.png"
+   },
+   {
+    "numero": 29,
+    "nome": "Hamza Abdelkarim",
+    "posicao": "Atacante",
+    "foto": "/jogadores/hamza-abdelkarim-rec.png"
+   },
+   {
+    "numero": 30,
+    "nome": "Ebrima Tunkara",
+    "posicao": "Meia",
+    "foto": "/jogadores/ebrima-tunkara-rec.png"
+   },
+   {
+    "numero": 31,
+    "nome": "Eder Aller",
+    "posicao": "Goleiro",
+    "foto": "/jogadores/eder-aller-rec.png"
+   },
+   {
+    "numero": 32,
+    "nome": "Orian Goren",
+    "posicao": "Meia",
+    "foto": "/jogadores/orian-goren-rec.png"
+   },
+   {
+    "numero": 33,
+    "nome": "Jordi Pesquer",
+    "posicao": "Defensor",
+    "foto": "/jogadores/jordi-pesquer-rec.png"
+   },
+   {
+    "numero": 35,
+    "nome": "Iker Rodríguez",
+    "posicao": "Goleiro",
+    "foto": "/jogadores/iker-rodriguez-rec.png"
+   },
+   {
+    "numero": 40,
+    "nome": "Guillem Víctor",
+    "posicao": "Defensor",
+    "foto": "/jogadores/guillem-victor-rec.png"
+   },
+   {
+    "numero": 41,
+    "nome": "Álex Campos",
+    "posicao": "Defensor",
+    "foto": "/jogadores/alex-campos-rec.png"
+   },
+   {
+    "numero": 42,
+    "nome": "Òscar Gistau",
+    "posicao": "Atacante",
+    "foto": "/jogadores/oscar-gistau-rec.png"
+   }
+  ]
+ }
+}

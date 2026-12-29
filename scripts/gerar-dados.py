@@ -15,7 +15,7 @@ def get(u):
 BR=ZoneInfo('America/Sao_Paulo')
 MES=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ']
 DIA=['SEG','TER','QUA','QUI','SEX','SÁB','DOM']
-FASE={'Second Round':'2ª fase','Third Round':'3ª fase','Fourth Round':'Oitavas de final','Round of 32':'16 avos de final','Round of 16':'Oitavas de final','Quarterfinals':'Quartas de final','Semifinals':'Semifinal','Final':'Final','Fifth Round':'Quartas de final'}
+FASE={'Second Round':'2ª fase','Third Round':'3ª fase','Fourth Round':'Oitavas de final','Round of 32':'16 avos de final','Round of 16':'Oitavas de final','Quarterfinals':'Quartas de final','Semifinals':'Semifinal','Final':'Final','Fifth Round':'Quartas de final','Knockout Round Playoffs':'Repescagem'}
 def loc(iso):
     return datetime.fromisoformat(iso.replace('Z','+00:00')).astimezone(BR)
 TEAMS={
@@ -102,6 +102,8 @@ for key,T in TEAMS.items():
             item['tab']=tab
             item['_st']=rowme[0] if rowme else None
             item['_pos']=rowme[1] if rowme else None
+            # Champions no mata-mata: a tabela da primeira fase deixa de valer para o próximo jogo.
+            if tipo=='ucl' and prox and prox['f']!='League Phase': item['mata']=prox['f']
         else:
             fases=[{k:v for k,v in j.items() if not k.startswith('_')} for j in jogos]
             if prox: fases.append({k:v for k,v in prox.items() if not k.startswith('_')})
