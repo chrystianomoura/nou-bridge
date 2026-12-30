@@ -27,8 +27,9 @@ export function Leitor({ noticia, onFechar }: { noticia: Noticia; onFechar: () =
       className="m-auto mb-0 max-h-[88dvh] w-full max-w-full rounded-t-[18px] border border-white/15 overflow-hidden bg-panel p-0 text-white outline-none [color-scheme:dark] backdrop:bg-black/70 backdrop:backdrop-blur-[3px] md:mb-auto md:max-h-[82dvh] md:w-[680px] md:rounded-[18px]"
     >
       <div className="flex max-h-[inherit] flex-col">
-        <div className="flex items-center justify-between gap-3 border-b border-white/12 px-5 py-3">
-          <span className="flex items-center gap-2.5 text-[13px] font-semibold tracking-[.08em] uppercase">
+        {/* Coluna vazia da largura do botão: fonte e horário ficam no centro do painel. */}
+        <div className="grid grid-cols-[40px_1fr_40px] items-center gap-3 border-b border-white/12 px-5 py-3">
+          <span className="col-start-2 flex items-center justify-center gap-2.5 text-[13px] font-semibold tracking-[.08em] uppercase">
             <b className={tomClaro}>{noticia.fonte}</b>
             <Ponto />
             <span className="font-medium text-white/70 normal-case">{haQuanto(noticia.publicada)}</span>

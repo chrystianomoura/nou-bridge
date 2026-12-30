@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Teste: lidas e não lidas</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--c:#1f5bff;--c2:#00e1ff;--bg:#050914;--p:#0d1424}
+[data-team=bar]{--c:#c8105a;--c2:#3b6dff;--bg:#0c0510;--p:#1a0d1f}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:#fff;font:15px Barlow,sans-serif;background:radial-gradient(900px 500px at 80% -10%,color-mix(in srgb,var(--c) 38%,transparent),transparent) fixed,var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:calc(env(safe-area-inset-top) + 10px) 12px 10px;border-bottom:1px solid #ffffff18}
+.linha{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap}
+.linha+.linha{margin-top:8px}
+.btn{border:1px solid #ffffff30;background:#ffffff0c;border-radius:10px;padding:6px 12px;font-weight:600}
+.num{width:44px;height:38px;padding:0;font:800 italic 22px 'Barlow Condensed'}
+.btn[aria-pressed=true]{background:var(--c);border-color:var(--c)}
+main{max-width:680px;margin:0 auto;padding:14px 14px 60px}
+h1{margin:0;text-align:center;font:800 italic 26px 'Barlow Condensed';text-transform:uppercase;letter-spacing:.05em}
+.explica{margin:6px auto 14px;text-align:center;color:#ffffffb8;font-size:15px;max-width:460px}
+.painel{background:var(--p);border:1px solid #ffffff14;border-radius:14px;padding:6px 16px}
+.topo{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #ffffff1f}
+.noticia{display:block;width:100%;position:relative;background:none;border:0;border-bottom:1px solid #ffffff12;padding:20px 14px;text-align:center}
+.noticia:last-child{border-bottom:0}
+.meta{display:flex;justify-content:center;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.meta b{color:color-mix(in srgb,var(--c2) 55%,#fff)}
+.meta span{font-weight:500;color:#ffffffb3;text-transform:none;letter-spacing:.02em}
+.meta i{width:5px;height:5px;border-radius:50%;background:var(--c)}
+.titulo{display:flex;align-items:center;justify-content:center;min-height:3lh;margin-top:5px;font-size:18px;line-height:1.25;font-weight:600}
+.titulo span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;text-wrap:balance;max-width:500px}
+@media(min-width:760px){.titulo{min-height:2lh;font-size:21px}.titulo span{-webkit-line-clamp:2}}
+
+/* 1. Apagada */
+.o1 .lida{opacity:.38}
+/* 2. Bolinha */
+.o2 .noticia:not(.lida) .titulo span{font-weight:700}
+.o2 .noticia:not(.lida) .meta::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--c2);box-shadow:0 0 8px var(--c2)}
+.o2 .lida .titulo{font-weight:400;color:#ffffffa6}
+.o2 .lida .meta b{color:#ffffff80}
+/* 3. Faixa lateral */
+.o3 .noticia:not(.lida){background:linear-gradient(90deg,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%)}
+.o3 .noticia:not(.lida)::before{content:'';position:absolute;left:0;top:12px;bottom:12px;width:4px;border-radius:3px;background:var(--c2)}
+.o3 .lida .titulo{color:#ffffff8c}
+/* 4. Selo */
+.selo{display:none;border-radius:5px;padding:2px 7px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.o4 .selo{display:inline-block}
+.o4 .selo.nova{background:var(--c);color:#fff}
+.o4 .selo.vista{border:1px solid #ffffff40;color:#ffffff99}
+.o4 .lida .titulo{color:#ffffff99}
+/* 5. Separadas */
+.divisor{margin:0 -16px;padding:9px;background:#00000055;text-align:center;font:700 15px 'Barlow Condensed';letter-spacing:.14em;text-transform:uppercase;color:#ffffffa6}
+.o5 .lida{opacity:.5}
+/* 6. Filtro */
+.o6 .lida{opacity:.45}
+.vazio{padding:40px 10px;text-align:center;color:#ffffffa6}
+</style>
+</head>
+<body>
+<header>
+  <div class="linha" id="opcoes"></div>
+  <div class="linha">
+    <button class="btn" data-time="che">Chelsea</button>
+    <button class="btn" data-time="bar">Barça</button>
+    <button class="btn" id="zerar">Recomeçar</button>
+  </div>
+</header>
+<main>
+  <h1 id="nome"></h1>
+  <p class="explica" id="explica"></p>
+  <div class="painel" id="painel"></div>
+</main>
+<script>
+const OPCOES = [
+  ['Apagada', 'A lida fica esmaecida e continua no mesmo lugar. É a mais discreta.'],
+  ['Bolinha', 'A não lida tem uma bolinha e título forte, como num app de e-mail. A lida fica mais leve.'],
+  ['Faixa lateral', 'A não lida ganha uma faixa e um fundo na cor do time.'],
+  ['Selo', 'Cada notícia diz em palavras se é nova ou se já foi lida.'],
+  ['Separadas', 'As não lidas ficam em cima. A que você abre desce para "Já lidas".'],
+  ['Filtro', 'Você escolhe ver só as não lidas ou todas, e pode marcar tudo como lido.'],
+]
+let opcao = 3, time = 'che', filtro = 'novas', noticias = [], lidas = new Set()
+
+const $ = (id) => document.getElementById(id)
+const el = (tag, classe, texto) => {
+  const e = document.createElement(tag)
+  if (classe) e.className = classe
+  if (texto !== undefined) e.textContent = texto
+  return e
+}
+const haQuanto = (ms) => {
+  const min = Math.max(1, Math.round((Date.now() - ms) / 60000))
+  if (min < 60) return `${min} min`
+  if (min < 1440) return `${Math.floor(min / 60)} h`
+  const dias = Math.floor(min / 1440)
+  return dias === 1 ? 'ontem' : `${dias} dias`
+}
+
+function cartao(n) {
+  const lida = lidas.has(n.link)
+  const b = el('button', 'noticia' + (lida ? ' lida' : ''))
+  const meta = el('span', 'meta')
+  meta.append(el('b', '', n.fonte), el('i'), el('span', '', haQuanto(n.publicada)), el('em', 'selo ' + (lida ? 'vista' : 'nova'), lida ? 'Lida' : 'Nova'))
+  const titulo = el('span', 'titulo')
+  titulo.append(el('span', '', n.titulo))
+  b.append(meta, titulo)
+  // Só no teste: um toque marca e outro desmarca.
+  b.onclick = () => { lida ? lidas.delete(n.link) : lidas.add(n.link); desenhar() }
+  return b
+}
+
+function desenhar() {
+  document.documentElement.dataset.team = time
+  $('nome').textContent = `${opcao + 1}. ${OPCOES[opcao][0]}`
+  $('explica').textContent = OPCOES[opcao][1] + ' Toque numa notícia para marcar ou desmarcar.'
+  document.querySelectorAll('[data-n]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.n == opcao))
+  document.querySelectorAll('[data-time]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.time === time))
+  const painel = $('painel')
+  painel.className = 'painel o' + (opcao + 1)
+  const novas = noticias.filter((n) => !lidas.has(n.link))
+  const vistas = noticias.filter((n) => lidas.has(n.link))
+
+  if (opcao === 4) {
+    painel.replaceChildren(...novas.map(cartao))
+    if (vistas.length) painel.append(el('div', 'divisor', `Já lidas · ${vistas.length}`), ...vistas.map(cartao))
+  } else if (opcao === 5) {
+    const topo = el('div', 'topo')
+    const botao = (texto, ativo, acao) => {
+      const b = el('button', 'btn', texto)
+      if (ativo !== null) b.setAttribute('aria-pressed', ativo)
+      b.onclick = () => { acao(); desenhar() }
+      return b
+    }
+    const grupo = el('div', 'linha')
+    grupo.append(
+      botao(`Não lidas ${novas.length}`, filtro === 'novas', () => (filtro = 'novas')),
+      botao('Todas', filtro === 'todas', () => (filtro = 'todas')),
+    )
+    topo.append(grupo, botao('Marcar tudo', null, () => noticias.forEach((n) => lidas.add(n.link))))
+    const lista = filtro === 'novas' ? novas : noticias
+    painel.replaceChildren(topo, ...(lista.length ? lista.map(cartao) : [el('div', 'vazio', 'Você está em dia.')]))
+  } else {
+    painel.replaceChildren(...noticias.map(cartao))
+  }
+}
+
+// Começa com algumas já lidas, para a diferença aparecer.
+const recomecar = () => { lidas = new Set(noticias.filter((_, i) => [1, 2, 4, 7].includes(i)).map((n) => n.link)); filtro = 'novas'; desenhar() }
+
+async function carregar() {
+  try {
+    noticias = (await (await fetch(`/api/noticias/${time}`)).json()).noticias
+    recomecar()
+  } catch {
+    $('painel').replaceChildren(el('div', 'vazio', 'Não consegui buscar as notícias. O servidor está ligado?'))
+  }
+}
+
+OPCOES.forEach((_, i) => {
+  const b = el('button', 'btn num', i + 1)
+  b.dataset.n = i
+  b.onclick = () => { opcao = i; desenhar(); scrollTo(0, 0) }
+  $('opcoes').append(b)
+})
+document.querySelectorAll('[data-time]').forEach((b) => (b.onclick = () => { time = b.dataset.time; carregar() }))
+$('zerar').onclick = recomecar
+carregar()
+</script>
+</body>
+</html>

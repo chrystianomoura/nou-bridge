@@ -2,13 +2,8 @@ import type { Time } from '../data/mock'
 import { Campanha, Competicoes, ProximosJogos, Resultados } from './Cartoes'
 import { Competicao } from './Competicao'
 import { Elenco } from './Elenco'
-import { Feed } from './Feed'
 import { InfoClube } from './InfoClube'
 import { ProximoJogo } from './ProximoJogo'
-
-export function Noticias({ time }: { time: Time }) {
-  return <Feed time={time.id} />
-}
 
 export function Jogos({ time }: { time: Time }) {
   return (
@@ -16,7 +11,7 @@ export function Jogos({ time }: { time: Time }) {
       <ProximoJogo time={time} />
       <Campanha time={time} />
       <ProximosJogos time={time} />
-      <Resultados time={time} />
+      <Resultados key={`res-${time.id}`} time={time} />
     </>
   )
 }

@@ -1,14 +1,15 @@
 import { useState } from 'react'
 import type { TeamId } from '../data/mock'
+import { useLidas } from '../data/useLidas'
 import { haQuanto, useNoticias, type Noticia } from '../data/useNoticias'
 import { tomClaro } from './estilos'
 import { Leitor } from './Leitor'
 import { Ponto } from './Ponto'
 
-// Lido/não lido ainda não existe (ver AGENTS.md).
 export function Feed({ time }: { time: TeamId }) {
   const { data: noticias = [], isPending, isError } = useNoticias(time)
   const [aberta, setAberta] = useState<Noticia | null>(null)
+  const [lidas, marcarLida] = useLidas()
   // Com notícias na tela, uma falha na atualização não as apaga.
   const aviso = noticias.length
     ? null
@@ -29,16 +30,20 @@ export function Feed({ time }: { time: TeamId }) {
           <button
             type="button"
             key={n.link}
-            onClick={() => setAberta(n)}
+            onClick={() => {
+              marcarLida(n.link)
+              setAberta(n)
+            }}
             className="flex cursor-pointer flex-[1_0_auto] flex-col justify-center border-b border-white/7 py-5 text-center last:border-b-0 hover:bg-white/4 md:px-5"
           >
             <span className="flex items-center justify-center gap-2.5 text-[13px] font-semibold tracking-[.08em] uppercase">
               <b className={tomClaro}>{n.fonte}</b>
               <Ponto />
               <span className="text-[13.5px] font-medium tracking-[.02em] text-white/70 normal-case">{haQuanto(n.publicada)}</span>
+              <Selo lida={lidas.has(n.link)} />
             </span>
             {/* Todas com a mesma altura: o título tem 3 linhas reservadas no iPhone e 2 no Mac. */}
-            <span className="mt-[5px] flex min-h-[3lh] items-center justify-center text-lg leading-[1.25] font-semibold md:min-h-[2lh] md:text-[21px]">
+            <span className={`mt-[5px] flex min-h-[3lh] items-center justify-center text-lg leading-[1.25] font-semibold md:min-h-[2lh] md:text-[21px] ${lidas.has(n.link) ? 'text-white/60' : ''}`}>
               <span className="line-clamp-3 text-balance md:line-clamp-2 md:max-w-[500px]">{n.titulo}</span>
             </span>
           </button>
@@ -46,5 +51,13 @@ export function Feed({ time }: { time: TeamId }) {
       </div>
       {aberta && <Leitor noticia={aberta} onFechar={() => setAberta(null)} />}
     </section>
+  )
+}
+
+function Selo({ lida }: { lida: boolean }) {
+  return (
+    <em className={`rounded-[5px] border px-[7px] py-0.5 text-[11.5px] font-bold uppercase italic ${lida ? 'border-white/25 text-white/60' : 'border-c bg-c text-white'}`}>
+      {lida ? 'Lida' : 'Nova'}
+    </em>
   )
 }

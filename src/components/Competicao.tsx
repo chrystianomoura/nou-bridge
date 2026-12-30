@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import type { Fase, Lider, Time, Torneio } from '../data/mock'
 import { tomClaro } from './estilos'
+import { Escudo } from './Escudo'
 import { Foto } from './Foto'
 
 const botao =
@@ -12,7 +13,7 @@ const colunas = 'grid grid-cols-[26px_1fr_44px_52px] items-center gap-0.5 px-1.5
 export function Competicao({ time }: { time: Time }) {
   const torneios = time.retrato.competicoes
   const [i, setI] = useState(0)
-  const c = torneios[i]
+  const c = torneios[i] ?? torneios[0]
   const trocar = (n: number) => setI((i + n + torneios.length) % torneios.length)
 
   return (
@@ -79,7 +80,7 @@ function Tabela({ linhas, meu }: { linhas: NonNullable<Torneio['tabela']>; meu: 
           >
             <b className={`text-center text-base ${meuTime ? '' : tomClaro}`}>{l.pos}</b>
           <span className="flex min-w-0 items-center gap-2.5">
-            <img src={`/escudos/${l.id}-dark.png`} alt="" loading="lazy" className="size-6 flex-none object-contain" />
+            <Escudo id={l.id} escuro className="size-6 flex-none object-contain" />
             <span className="truncate">{l.nome}</span>
           </span>
           <span className="text-center font-medium">{l.jogos}</span>
@@ -97,7 +98,7 @@ function Chaveamento({ torneio, time }: { torneio: Torneio; time: Time }) {
   return (
     <div className="flex flex-col gap-2.5 px-0.5 py-1">
       {torneio.fases.map((f) => (
-        <Confronto key={f.f} fase={f} time={time} />
+        <Confronto key={f.f + f.data} fase={f} time={time} />
       ))}
       <span
         className={`self-center rounded-full px-4 py-1.5 text-[13px] font-bold tracking-[.06em] uppercase ${
@@ -116,7 +117,7 @@ function Confronto({ fase: f, time }: { fase: Fase; time: Time }) {
   const meu = { id: String(time.retrato.meId), nome: time.nome }
   const adversario = { id: String(f.advId), nome: f.adv }
   const [mandante, visitante] = emCasa ? [meu, adversario] : [adversario, meu]
-  const escudo = (id: string) => <img src={`/escudos/${id}-dark.png`} alt="" loading="lazy" className="size-[38px] object-contain" />
+  const escudo = (id: string) => <Escudo id={id} escuro className="size-[38px] object-contain" />
 
   return (
     <div className="rounded-xl border border-white/7 bg-[color-mix(in_srgb,var(--p)_85%,#000)] px-3 pt-3 pb-2.5 text-center">

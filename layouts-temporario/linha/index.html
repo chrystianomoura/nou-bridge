@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR" data-team="bar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Teste: linha de baixo do resultado</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--c:#1f5bff;--c2:#00e1ff;--bg:#050914;--p:#0d1424}
+[data-team=bar]{--c:#c8105a;--c2:#3b6dff;--bg:#0c0510;--p:#1a0d1f}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:#fff;font:15px Barlow,sans-serif;background:radial-gradient(900px 500px at 80% -10%,color-mix(in srgb,var(--c) 38%,transparent),transparent) fixed,var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:calc(env(safe-area-inset-top) + 10px) 10px 10px;border-bottom:1px solid #ffffff18}
+.linha{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.linha+.linha{margin-top:8px}
+.btn{border:1px solid #ffffff30;background:#ffffff0c;border-radius:10px;padding:6px 11px;font-weight:600}
+.num{width:44px;height:38px;padding:0;font:800 italic 22px 'Barlow Condensed'}
+.btn[aria-pressed=true]{background:var(--c);border-color:var(--c)}
+main{padding:14px 14px 60px}
+h1{margin:0;text-align:center;font:800 italic 26px 'Barlow Condensed';text-transform:uppercase;letter-spacing:.05em}
+.explica{margin:6px auto 14px;max-width:420px;text-align:center;color:#ffffffb8}
+.painel{margin:0 auto;max-width:347px;background:var(--p);border:1px solid #ffffff14;border-radius:14px;padding:6px 20px}
+.painel.mac{max-width:278px}
+.j{padding:14px 0;border-bottom:1px solid #ffffff0f}
+.j:last-child{border:0}
+.tv{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;text-align:center}
+.tv img{width:40px;height:40px;object-fit:contain}
+.mac .tv img{width:34px;height:34px}
+.time{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:15px;font-weight:600;line-height:1.2}
+.mac .time{font-size:13px}
+.placar{font:800 italic 31px 'Barlow Condensed';white-space:nowrap}
+.mac .placar{font-size:26px}
+.info{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;text-align:center;color:color-mix(in srgb,var(--c2) 55%,#fff)}
+.mac .info{font-size:12px;letter-spacing:.04em;gap:6px}
+.info i{width:5px;height:5px;border-radius:50%;background:var(--c)}
+.pil,.mais{display:grid;place-items:center;width:24px;height:24px;border-radius:6px;line-height:1}
+.pil{font:800 14px 'Barlow Condensed'}
+.mais{border:1px solid #ffffff2e;background:#ffffff0c;font-size:18px;font-weight:600}
+.mac .pil,.mac .mais{width:20px;height:20px}
+.V{background:#16a34a}.E{background:#9ca3af;color:#111}.D{background:#dc2626}
+/* 1 e 2: três colunas, o texto sempre no centro */
+.pe{display:grid;align-items:center;margin-top:10px}
+.pontas{grid-template-columns:24px 1fr 24px;gap:6px}
+.fixa{grid-template-columns:24px 200px 24px;justify-content:center;gap:6px}
+.mac .pontas{grid-template-columns:20px 1fr 20px}
+.mac .fixa{grid-template-columns:20px 180px 20px}
+/* 3: o resultado vira um traço sob o placar */
+.meio{display:flex;flex-direction:column;align-items:center}
+.traco{width:34px;height:4px;border-radius:3px;margin-top:4px}
+.j .info.sola{margin-top:10px}
+.j .mais.solto{margin:8px auto 0;width:44px}
+</style>
+</head>
+<body>
+<header>
+  <div class="linha" id="opcoes"></div>
+  <div class="linha"><button class="btn" data-time="bar">Barça</button><button class="btn" data-time="che">Chelsea</button><button class="btn" id="largura"></button></div>
+</header>
+<main>
+  <h1 id="nome"></h1>
+  <p class="explica" id="explica"></p>
+  <div class="painel" id="painel">Carregando…</div>
+</main>
+<script>
+const OPCOES = [
+  ['V e + nas pontas', 'V sempre na esquerda, + sempre na direita, texto no centro.'],
+  ['Largura fixa no meio', 'O texto ocupa sempre o mesmo espaço, com o V e o + colados nele.'],
+  ['Sem o quadrado do V', 'O resultado é um traço colorido sob o placar. O + fica embaixo.'],
+]
+const TIMES = { bar: { id: 83, nome: 'Barcelona' }, che: { id: 363, nome: 'Chelsea' } }
+let opcao = 0, time = 'bar', dados, mac = innerWidth >= 760
+
+const $ = (id) => document.getElementById(id)
+// Os nomes vêm de fora: tudo entra como texto.
+const el = (tag, classe, ...filhos) => {
+  const e = document.createElement(tag)
+  if (classe) e.className = classe
+  e.append(...filhos)
+  return e
+}
+const lado = (t) => el('div', 'time', Object.assign(el('img'), { src: `/escudos/${t.id}-dark.png`, alt: '' }), el('span', '', t.nome))
+
+function cartao([adv, placar, r, liga, data, mando, , , advId]) {
+  const meu = TIMES[time]
+  const outro = { id: advId, nome: adv }
+  const [casa, fora] = mando === 'C' ? [meu, outro] : [outro, meu]
+  const pil = el('span', 'pil ' + r, r)
+  const mais = el('span', 'mais', '+')
+  const info = el('div', 'info', el('span', '', liga), el('i'), el('span', '', data))
+  const meio = el('div', 'meio', el('b', 'placar', placar))
+  const topo = el('div', 'tv', lado(casa), meio, lado(fora))
+  if (opcao < 2) return el('div', 'j', topo, el('div', 'pe ' + (opcao === 0 ? 'pontas' : 'fixa'), pil, info, mais))
+  meio.append(el('span', 'traco ' + r))
+  info.classList.add('sola')
+  mais.classList.add('solto')
+  return el('div', 'j', topo, info, mais)
+}
+
+function desenhar() {
+  document.querySelectorAll('[data-n]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.n == opcao))
+  document.querySelectorAll('[data-time]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.time === time))
+  $('largura').textContent = mac ? 'Largura: Mac' : 'Largura: iPhone'
+  $('nome').textContent = `${opcao + 1}. ${OPCOES[opcao][0]}`
+  $('explica').textContent = OPCOES[opcao][1]
+  $('painel').className = 'painel' + (mac ? ' mac' : '')
+  $('painel').replaceChildren(...dados.res.map(cartao))
+}
+
+async function carregar() {
+  document.documentElement.dataset.team = time
+  try {
+    const r = await fetch(`/api/dados/${time}`)
+    if (!r.ok) throw new Error(r.status)
+    dados = await r.json()
+    desenhar()
+  } catch {
+    $('painel').textContent = 'Não consegui buscar os jogos. O servidor está ligado?'
+  }
+}
+
+OPCOES.forEach((_, i) => {
+  const b = el('button', 'btn num', String(i + 1))
+  b.dataset.n = i
+  b.onclick = () => { opcao = i; desenhar() }
+  $('opcoes').append(b)
+})
+document.querySelectorAll('[data-time]').forEach((b) => (b.onclick = () => { time = b.dataset.time; carregar() }))
+$('largura').onclick = () => { mac = !mac; desenhar() }
+carregar()
+</script>
+</body>
+</html>

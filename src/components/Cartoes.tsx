@@ -1,6 +1,8 @@
-import type { ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import type { Time } from '../data/mock'
 import { tomClaro } from './estilos'
+import { Escudo } from './Escudo'
+import { Gols } from './Gols'
 import { ComPontos } from './Ponto'
 
 // No iPhone os tamanhos acompanham a largura da tela (mínimo para o SE, máximo nos maiores).
@@ -65,36 +67,115 @@ export function Campanha({ time }: { time: Time }) {
 export function ProximosJogos({ time }: { time: Time }) {
   return (
     <Cartao titulo="Próximos jogos">
-      {time.retrato.prox.map(([adv, liga, quando, mando]) => (
-        <div key={quando} className={`text-center ${linha}`}>
+      {time.retrato.prox.map(({ adv, liga, casa, dia, data, hora }) => (
+        <div key={data + hora} className={`text-center ${linha}`}>
           <p className={nomeJogo}>
-            {mando === 'C' ? `${time.nome} x ${adv}` : `${adv} x ${time.nome}`}
+            {casa === 'C' ? `${time.nome} x ${adv}` : `${adv} x ${time.nome}`}
           </p>
-          <ComPontos partes={[liga, ...quando.split(' · ')]} className={`mt-1.5 justify-center ${secundario}`} />
+          <ComPontos partes={[liga, `${dia} ${data}`, hora]} className={`mt-1.5 justify-center ${secundario}`} />
         </div>
       ))}
     </Cartao>
   )
 }
 
-const PILULA: Record<string, string> = { V: 'bg-[#16a34a]', E: 'bg-[#9ca3af] text-[#111]', D: 'bg-[#dc2626]' }
+const RESULTADO: Record<string, { nome: string; cor: string }> = {
+  V: { nome: 'Vitória', cor: 'text-[#4ade80]' },
+  E: { nome: 'Empate', cor: 'text-[#cbd5e1]' },
+  D: { nome: 'Derrota', cor: 'text-[#f87171]' },
+}
+
+function Fio({ invertido = false }: { invertido?: boolean }) {
+  return <span aria-hidden className={`h-px flex-1 from-transparent to-white/20 ${invertido ? 'bg-linear-to-l' : 'bg-linear-to-r'}`} />
+}
 
 export function Resultados({ time }: { time: Time }) {
+  const [aberto, setAberto] = useState<string | null>(null)
+  // No Mac, a lista guarda a altura que tinha fechada e rola por dentro: assim o
+  // cartão não cresce e as colunas ao lado (notícias e elenco) não se mexem.
+  // A barra de rolagem fica escondida: visível, ela estreitava a lista e empurrava tudo para o lado.
+  const lista = useRef<HTMLDivElement>(null)
+  const linhaAberta = useRef<HTMLDivElement>(null)
+  const [altura, setAltura] = useState(0)
+
+  const alternar = (id: string) => {
+    if (aberto === null) setAltura(lista.current?.offsetHeight ?? 0)
+    setAberto(aberto === id ? null : id)
+  }
+
+  // Leva o jogo aberto para o alto da lista, de novo quando os gols chegam e a linha cresce.
+  useLayoutEffect(() => {
+    const caixa = lista.current
+    const aqui = linhaAberta.current
+    if (!caixa || !aqui) return
+    const observador = new ResizeObserver(() => (caixa.scrollTop = aqui.offsetTop))
+    observador.observe(aqui)
+    return () => observador.disconnect()
+  }, [aberto])
+
   return (
     <Cartao titulo="Resultados recentes">
-      {time.retrato.res.map(([adv, placar, res, liga, data, mando]) => (
-        <div key={data} className={`grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1.5 ${linha}`}>
-          <p className={nomeJogo}>
-            <span className={`mr-2 inline-grid size-[clamp(22px,6.2vw,24px)] place-items-center rounded align-[-4px] font-cond text-sm font-extrabold md:size-5 md:align-baseline md:text-xs ${PILULA[res]}`}>
-              {res}
-            </span>
-            {mando === 'C' ? `${time.nome} x ${adv}` : `${adv} x ${time.nome}`}
-          </p>
-          <b className="col-start-2 row-span-2 row-start-1 font-cond text-[clamp(26px,7.7vw,30px)] font-extrabold italic md:text-2xl">{placar}</b>
-          <ComPontos partes={[liga, data]} className={secundario} />
-        </div>
-      ))}
+      <div
+        ref={lista}
+        style={{ '--altura': `${altura}px` } as CSSProperties}
+        className={`relative ${aberto ? 'md:h-(--altura) md:overflow-y-auto md:overscroll-contain md:[scrollbar-width:none]' : ''}`}
+      >
+      {time.retrato.res.map(([adv, placar, res, liga, data, mando, codigo, id, advId]) => {
+        const aqui = id !== undefined && aberto === id
+        const meu = { id: time.meId, nome: time.nome }
+        const adversario = { id: advId, nome: adv }
+        const [mandante, visitante] = mando === 'C' ? [meu, adversario] : [adversario, meu]
+        return (
+          <div key={id ?? data} ref={aqui ? linhaAberta : undefined} className="py-[clamp(12px,3.7vw,14px)] md:py-[11px]">
+            {/* A linha inteira é o botão: abre e fecha os gols. */}
+            <button
+              type="button"
+              onClick={() => alternar(id)}
+              aria-expanded={aqui}
+              className="block w-full cursor-pointer border-0 bg-transparent p-0"
+            >
+              {/* Competição e data entre dois fios. */}
+              <span className="mb-3 flex items-center gap-2.5">
+                <Fio />
+                <ComPontos partes={[liga, data]} className={`${secundario} justify-center`} />
+                <Fio invertido />
+              </span>
+              {/* Como na TV: mandante à esquerda, placar no meio, nome embaixo do escudo. */}
+              <span className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
+                <Lado {...mandante} />
+                <span className="flex flex-col items-center gap-1">
+                  <b className="font-cond text-[clamp(28px,8.2vw,32px)] font-extrabold whitespace-nowrap italic md:text-[26px]">{placar}</b>
+                  <span className={`text-[11.5px] font-bold tracking-[.12em] uppercase ${RESULTADO[res]?.cor ?? ''}`}>{RESULTADO[res]?.nome}</span>
+                </span>
+                <Lado {...visitante} />
+              </span>
+              {/* Seta: aponta para baixo fechado e para cima aberto. */}
+              <span aria-hidden className={`mx-auto mt-2.5 block size-[9px] border-r-2 border-b-2 border-white/55 ${aqui ? 'translate-y-[3px] rotate-[225deg]' : 'rotate-45'}`} />
+            </button>
+            {aqui && (
+              <div className="mt-3 rounded-lg bg-[color-mix(in_srgb,var(--p)_85%,#000)] px-3 py-3">
+                <Gols
+                  liga={codigo}
+                  id={id}
+                  mandante={mandante.id}
+                  visitante={visitante.id}
+                />
+              </div>
+            )}
+          </div>
+        )
+      })}
+      </div>
     </Cartao>
+  )
+}
+
+function Lado({ id, nome }: { id: number | string; nome: string }) {
+  return (
+    <span className="flex min-w-0 flex-col items-center gap-1.5">
+      <Escudo id={id} escuro className="size-10 object-contain md:size-[34px]" />
+      <span className="text-center text-[clamp(14px,4vw,15px)] leading-tight font-semibold md:text-[13px]">{nome}</span>
+    </span>
   )
 }
 
