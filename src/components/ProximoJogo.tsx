@@ -14,16 +14,22 @@ export function ProximoJogo({ time }: { time: Time }) {
   const [mandante, visitante] = emCasa ? [meu, adversario] : [adversario, meu]
   // Os números são da competição do próximo jogo; sem dados dela, ficam os da liga.
   const comp = r.competicoes.find((c) => c.nome === jogo.liga) ?? r.competicoes[0]
-  const linha = comp.mata ? undefined : comp.tabela?.find((l) => l.id === String(r.meId))
-  const artilheiro = comp.artilheiros[0]
-  const assistente = comp.assistencias[0]
+  const linha = comp?.mata ? undefined : comp?.tabela?.find((l) => l.id === String(r.meId))
+  const artilheiro = comp?.artilheiros[0]
+  const assistente = comp?.assistencias[0]
   return (
     <section className="overflow-hidden rounded-[14px] border border-white/8 bg-panel">
       <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-1.5 px-2 py-2.5">
         <Lado {...mandante} />
         <div className="flex items-center">
           <div className="rounded-[10px] border border-white/18 bg-white/5 p-2 text-center">
-            <b className="block font-cond text-[38px] leading-none font-extrabold italic">{jogo.hora}</b>
+            {jogo.hora ? (
+              <b className="block font-cond text-[38px] leading-none font-extrabold italic">{jogo.hora}</b>
+            ) : (
+              <b className="block font-cond text-lg leading-tight font-extrabold uppercase italic">
+                Hora a<br />definir
+              </b>
+            )}
             <small className={`mt-1.5 block border-t border-white/15 pt-1.5 text-xs font-semibold tracking-[.06em] ${tomClaro}`}>
               {jogo.dia} {jogo.data}
             </small>
@@ -46,7 +52,7 @@ export function ProximoJogo({ time }: { time: Time }) {
           <Destaque cor="#fbbf24" rotulo="Posição" valor={`${linha.pos}º`} sub={`${linha.pontos} pts`} />
         ) : (
           // Copa e mata-mata não têm posição: mostra a fase.
-          <Destaque cor="#fbbf24" rotulo="Fase" valor={comp.mata ?? comp.status[1] ?? '–'} texto />
+          <Destaque cor="#fbbf24" rotulo="Fase" valor={comp?.mata ?? comp?.status[1] ?? '–'} texto />
         )}
         <Destaque cor="#4ade80" rotulo="Gols" valor={String(artilheiro?.total ?? '–')} sub={artilheiro?.nome} />
         <Destaque cor="#38bdf8" rotulo="Assistências" valor={String(assistente?.total ?? '–')} sub={assistente?.nome} />

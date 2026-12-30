@@ -37,7 +37,7 @@ export interface ProximoConfronto {
   liga: string
   dia: string // "QUA"
   data: string // "30 DEZ"
-  hora: string
+  hora: string | null // null: ainda não confirmada
   est: string | null
 }
 

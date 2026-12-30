@@ -42,6 +42,8 @@ Nada foi publicado. O dono **aprovou o visual**.
 - Créditos das imagens movidos para [docs/CREDITOS.md](docs/CREDITOS.md). O site não exibe créditos.
 - Rota de teste da ESPN removida.
 
+**Testes de 30/12/2026:** resultados e o que não foi testado em [docs/TESTES.md](docs/TESTES.md).
+
 **Falta:** o dono testar tudo. Só depois se decide se publica. Na primeira publicação, medir se o Cron cabe no tempo de processamento do plano grátis e testar Trivela e Sky a partir do Worker.
 
 **Resultados recentes:** competição e data entre dois fios, escudos dos lados com o nome embaixo, placar no meio com "Vitória", "Empate" ou "Derrota" sob ele, e uma seta; tocar no jogo abre os gols. Escolhido após várias rodadas (`layouts-temporario/placar/`, `linha/`, `linha2/`): o dono não gostou de quadrado do V nem de + soltos.
@@ -89,6 +91,7 @@ Não reabra sem um motivo novo ou sem o dono pedir.
 5. **Nenhuma chave de API no front.**
 6. Se uma fonte cair, manter o último dado bom em vez de mostrar tela vazia.
 7. Dados que mudam cerca de uma vez por ano (troféus, uniformes) podem ser JSON no repositório.
+8. **Proteções da API:** `/api/jogo` só responde jogos que o site lista; depois de uma tentativa, a API espera 2 minutos para voltar à fonte (`podeTentar`). Os cabeçalhos estão em `public/_headers`: **endereço externo novo precisa entrar na Content-Security-Policy**, senão o navegador bloqueia.
 
 ## Design
 

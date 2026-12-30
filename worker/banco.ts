@@ -7,6 +7,8 @@ import { coletar, DIAS, DIAS_MAXIMO, filtrar, MINIMO, porPreferencia, TRECHO, ty
 
 const DIA = 86400_000
 export const INTERVALO = 15 * 60_000
+// Depois de uma tentativa, a API só volta à fonte passado este tempo.
+const ESPERA = 2 * 60_000
 
 async function preparar(db: D1Database) {
   await db.batch([
@@ -18,7 +20,23 @@ async function preparar(db: D1Database) {
     db.prepare('CREATE TABLE IF NOT EXISTS coletas (time TEXT PRIMARY KEY, quando INTEGER NOT NULL)'),
     db.prepare('CREATE TABLE IF NOT EXISTS dados (time TEXT PRIMARY KEY, quando INTEGER NOT NULL, json TEXT NOT NULL)'),
     db.prepare('CREATE TABLE IF NOT EXISTS gols (jogo TEXT PRIMARY KEY, json TEXT NOT NULL)'),
+    db.prepare('CREATE TABLE IF NOT EXISTS tentativas (chave TEXT PRIMARY KEY, quando INTEGER NOT NULL)'),
   ])
+}
+
+// Com a fonte fora do ar, o dado continua velho; sem este freio, cada visita tentaria de novo.
+// Marca e responde numa só instrução, então visitas ao mesmo tempo também não repetem a coleta.
+export async function podeTentar(db: D1Database, chave: string) {
+  await preparar(db)
+  const agora = Date.now()
+  const { meta } = await db
+    .prepare(
+      `INSERT INTO tentativas (chave, quando) VALUES (?1, ?2)
+       ON CONFLICT (chave) DO UPDATE SET quando = ?2 WHERE quando <= ?3`,
+    )
+    .bind(chave, agora, agora - ESPERA)
+    .run()
+  return meta.changes > 0
 }
 
 export async function atualizar(db: D1Database, time: TeamId) {
@@ -86,6 +104,15 @@ export async function atualizarDados(db: D1Database, time: TeamId): Promise<Retr
     .bind(time, Date.now(), JSON.stringify(retrato))
     .run()
   return retrato
+}
+
+// Só os jogos que o site mostra: sem isto, qualquer número viraria um pedido à ESPN.
+export async function jogoDoSite(db: D1Database, codigo: string, id: string) {
+  for (const time of ['che', 'bar'] as const) {
+    const res = (await lerDados(db, time))?.retrato.res ?? []
+    if (res.some((r) => r[6] === codigo && r[7] === id)) return true
+  }
+  return false
 }
 
 // Jogo encerrado não muda: guarda na primeira consulta, desde que a lista esteja completa.

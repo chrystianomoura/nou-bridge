@@ -1,0 +1,7 @@
+# Cabeçalhos de proteção dos arquivos do site. Ao passar a usar outro endereço externo
+# (imagem, fonte, API), acrescente-o na Content-Security-Policy, senão o navegador bloqueia.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://a.espncdn.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
