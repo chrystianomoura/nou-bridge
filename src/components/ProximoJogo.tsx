@@ -1,15 +1,19 @@
 import type { Time } from '../data/mock'
+import { Escudo } from './Escudo'
 import { tomClaro } from './estilos'
 
 export function ProximoJogo({ time }: { time: Time }) {
   const r = time.retrato
+  const jogo = r.prox[0]
+  // Sem jogo marcado (fim de temporada), o cartão não aparece.
+  if (!jogo) return null
   // Convenção do futebol: o mandante fica à esquerda, o visitante à direita.
-  const emCasa = r.prox[0][3] === 'C'
+  const emCasa = jogo.casa === 'C'
   const meu = { id: r.meId, nome: time.nome }
-  const adversario = { id: r.advId, nome: r.adv }
+  const adversario = { id: jogo.advId, nome: jogo.adv }
   const [mandante, visitante] = emCasa ? [meu, adversario] : [adversario, meu]
   // Os números são da competição do próximo jogo; sem dados dela, ficam os da liga.
-  const comp = r.competicoes.find((c) => c.nome === r.ligaProx) ?? r.competicoes[0]
+  const comp = r.competicoes.find((c) => c.nome === jogo.liga) ?? r.competicoes[0]
   const linha = comp.mata ? undefined : comp.tabela?.find((l) => l.id === String(r.meId))
   const artilheiro = comp.artilheiros[0]
   const assistente = comp.assistencias[0]
@@ -19,9 +23,9 @@ export function ProximoJogo({ time }: { time: Time }) {
         <Lado {...mandante} />
         <div className="flex items-center">
           <div className="rounded-[10px] border border-white/18 bg-white/5 p-2 text-center">
-            <b className="block font-cond text-[38px] leading-none font-extrabold italic">{r.hora}</b>
+            <b className="block font-cond text-[38px] leading-none font-extrabold italic">{jogo.hora}</b>
             <small className={`mt-1.5 block border-t border-white/15 pt-1.5 text-xs font-semibold tracking-[.06em] ${tomClaro}`}>
-              {r.dia} {r.data}
+              {jogo.dia} {jogo.data}
             </small>
           </div>
         </div>
@@ -29,10 +33,12 @@ export function ProximoJogo({ time }: { time: Time }) {
       </div>
 
       <div className="mx-2.5 mt-1 mb-3 rounded-xl border border-white/18 bg-white/5 px-3 py-2.5 text-center text-[13px] font-semibold tracking-[.06em] uppercase">
-        <span className={tomClaro}>Próximo jogo:</span> {r.ligaProx}
-        <span className="mt-1 block">
-          <span className={tomClaro}>Local:</span> {r.est}
-        </span>
+        <span className={tomClaro}>Próximo jogo:</span> {jogo.liga}
+        {jogo.est && (
+          <span className="mt-1 block">
+            <span className={tomClaro}>Local:</span> {jogo.est}
+          </span>
+        )}
       </div>
 
       <div className="grid grid-cols-3 gap-px bg-white/8">
@@ -52,7 +58,7 @@ export function ProximoJogo({ time }: { time: Time }) {
 function Lado({ id, nome }: { id: number | string; nome: string }) {
   return (
     <div className="flex flex-col items-center justify-center px-1 pt-3.5 pb-1.5 text-center">
-      <img src={`/escudos/${id}.png`} alt="" className="size-[84px] object-contain drop-shadow-[0_4px_10px_#0007]" />
+      <Escudo id={id} className="size-[84px] object-contain drop-shadow-[0_4px_10px_#0007]" />
       <p className="mt-2 mb-0 font-cond text-[15px] leading-none font-extrabold uppercase italic">{nome}</p>
     </div>
   )

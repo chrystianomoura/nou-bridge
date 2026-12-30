@@ -8,7 +8,7 @@ export default defineConfig({
 		env: {
 			DB: bindings.d1({ name: "nou-bridge" }),
 		},
-		// Busca as notícias a cada 15 minutos.
+		// Busca notícias, jogos, tabelas e elenco a cada 15 minutos.
 		triggers: [triggers.scheduled({ schedule: "*/15 * * * *" })],
 		assets: {
 			notFoundHandling: "single-page-application",

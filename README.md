@@ -4,7 +4,7 @@ Tudo sobre o **Chelsea** e o **Barcelona** num site só.
 
 O nome junta os dois estádios, **Camp Nou** e **Stamford Bridge**. E *nou* significa "novo" em catalão, então também se lê como "ponte nova": uma ponte entre os dois times.
 
-> **Estado atual (29/12/2026):** o app tem a tela de desktop e as abas do iPhone, com **notícias reais** funcionando no computador. Jogos, tabelas e elenco ainda são um retrato da ESPN, sem atualização automática. Nada publicado ainda.
+> **Estado atual (29/12/2026):** o app tem a tela de desktop e as abas do iPhone, com **notícias, jogos, tabelas e elenco reais** e atualização automática, por enquanto só no computador. Nada publicado ainda.
 
 ## Por que este projeto existe
 
@@ -21,11 +21,11 @@ Os escudos no topo trocam Chelsea ↔ Barça em um toque. No **Mac** tudo cabe n
 | Aba | Conteúdo |
 |---|---|
 | **Notícias** (home) | O feed de notícias dos últimos dias, marcando o que já foi lido |
-| **Jogos** | Próximo jogo, campanha na liga, próximos jogos, resultados, placar ao vivo, quem fez gol e quem deu assistência |
+| **Jogos** | Próximo jogo, campanha na liga, próximos jogos, resultados, quem fez gol e quem deu assistência |
 | **Temporada** | Competições em disputa, tabelas, artilheiros por competição e da temporada, assistências |
 | **Clube** | Elenco com número e posição, emblema, fundação, presidente, história, troféus por competição, estádio com fotos, uniformes e hall da fama (quando existe um oficial) |
 
-No iPhone, a barra de abas é de vidro, e o ícone do Clube é o escudo do time escolhido. Lido/não lido, placar ao vivo, história, troféus e hall da fama ainda não existem.
+No iPhone, a barra de abas é de vidro, e o ícone do Clube é o escudo do time escolhido. Cada notícia mostra "Nova" ou "Lida" (guardado no navegador). O + em cada resultado mostra quem fez os gols e as assistências. História, troféus e hall da fama ainda não existem.
 
 ## As decisões, e o porquê de cada uma
 
@@ -63,7 +63,7 @@ Nenhuma API gratuita entrega tudo sozinha, então a gente cruza fontes. Cada uma
 
 | Dado | Fonte | Por quê |
 |---|---|---|
-| Jogos, placar ao vivo, tabelas, elenco, gols, escudos | **ESPN** (API pública, não oficial) | Nos testes, cobriu as competições dos dois times, inclusive as copas, sem chave |
+| Jogos, tabelas, elenco, gols, escudos | **ESPN** (API pública, não oficial) | Nos testes, cobriu as competições dos dois times, inclusive as copas, sem chave |
 | Notícias | **RSS** do ge, Gazeta Esportiva, Trivela, Sky Sports, BBC e The Guardian, e a API da ESPN em português | Responderam nos testes; o Google Notícias recusa pedidos vindos da Cloudflare |
 | Fotos de jogadores | **Páginas oficiais dos clubes** (chelseafc.com e fcbarcelona.com) | A ESPN quase não tem fotos, e nenhuma API gratuita entrega as oficiais |
 | Uniformes | Fotos de produto da Nike e da loja do Barça, cadastro manual | Muda uma vez por temporada |
@@ -77,10 +77,10 @@ Nenhuma API gratuita entrega tudo sozinha, então a gente cruza fontes. Cada uma
 | Camada | Escolha | Por que ela | O que foi descartado |
 |---|---|---|---|
 | Front | React + Vite + TypeScript + Tailwind | Produtivo, e React tem peso num portfólio | **Next.js**: SSR e complexidade que um app de 4 abas não usa. **SvelteKit**: seria bom, mas React vale mais no portfólio |
-| Dados no front | TanStack Query | Já resolve polling do placar, cache e atualização ao voltar para a aba | **WebSocket**: a ESPN não envia eventos, seria polling do mesmo jeito |
+| Dados no front | TanStack Query | Já resolve consulta periódica, cache e atualização ao voltar para a aba | **WebSocket**: a ESPN não envia eventos, seria consulta periódica do mesmo jeito |
 | API | Hono em um Cloudflare Worker | Leve, gratuito, e o mesmo Worker serve o site | Front e back separados: dois deploys e CORS sem necessidade |
-| Banco | Cloudflare D1 | Guarda notícias, gols e o lido/não lido num lugar só | **KV**: 1.000 escritas/dia no grátis e propagação lenta. **Supabase/Neon**: um serviço a mais sem ganho |
-| Tarefas agendadas | Cron Trigger do Worker | Busca notícias e processa cada jogo que termina | **GitHub Actions**: desnecessário, já que só o jogo novo é processado e somado ao que está no banco |
+| Banco | Cloudflare D1 | Guarda notícias, jogos e o lido/não lido num lugar só | **KV**: 1.000 escritas/dia no grátis e propagação lenta. **Supabase/Neon**: um serviço a mais sem ganho |
+| Tarefas agendadas | Cron Trigger do Worker | Busca notícias, jogos, tabelas e elenco | **GitHub Actions**: desnecessário, o Cron do próprio Worker basta |
 
 ## Como funciona
 
@@ -94,12 +94,12 @@ Nenhuma API gratuita entrega tudo sozinha, então a gente cruza fontes. Cada uma
      └──┬────────────┬──┘
         │            │
        D1         ESPN + RSS
-  notícias, gols,
+  notícias, jogos,
    lido/não lido
         ▲
         └── Cron do Worker
             · a cada 15 min: busca notícias
-            · jogo acabou: soma gols e assistências
+            · a cada 15 min: busca jogos, tabelas e elenco
 ```
 
 ## Limitações conhecidas
@@ -108,6 +108,10 @@ Nenhuma API gratuita entrega tudo sozinha, então a gente cruza fontes. Cada uma
 - A ESPN bloqueia na Cloudflare o endereço de estatísticas por jogador (`sports.core`). Os totais de gols e assistências vêm da lista do elenco, que funciona.
 - As fotos dos jogadores são **oficiais dos clubes, com direitos reservados**. O uso é por conta do dono do projeto, e as fotos saem se um clube pedir. Jogadores que chegarem depois precisam de foto nova (sem foto, aparecem as iniciais).
 - Não encontramos um **hall da fama oficial do Chelsea** (o do Barça existe).
+
+## Créditos
+
+Origem e autores das imagens em [docs/CREDITOS.md](docs/CREDITOS.md).
 
 ## Próximos passos
 
@@ -123,11 +127,10 @@ Um de cada vez, nesta ordem:
 - [x] Levar o protótipo para React, no desktop e no iPhone
 - [x] Notícias reais, filtradas, com leitura dentro do site
 - [x] Ajustar a tela do iPhone
-- [ ] Conferir num iPhone de verdade
-- [ ] Marcar o que já foi lido
-- [ ] Publicar na Cloudflare
-- [ ] Jogos, tabelas e elenco atualizados sozinhos pela ESPN
-- [ ] Placar ao vivo
+- [x] Conferir o visual e aprovar
+- [x] Marcar o que já foi lido
+- [ ] Testar tudo e decidir sobre publicar na Cloudflare
+- [x] Jogos, tabelas e elenco atualizados sozinhos pela ESPN
 - [ ] Completar a aba Clube (história, troféus, hall da fama)
 
 ---

@@ -1,67 +1,15 @@
-// Dados provisórios, só para montar o visual. Mantenha o formato próximo do que a API vai devolver.
-// - retrato.json: recorte do real.js do protótipo (ESPN em 28/12/2026), sem atualização automática.
-// - notícias: vêm da API (ver useNoticias.ts), não daqui.
-// - clube: conferido em 21/12/2026 (ver AGENTS.md).
-import retrato from './retrato.json'
+// Dados fixos dos clubes, conferidos em 21/12/2026 (ver AGENTS.md).
+// Jogos, tabelas e elenco vêm da API (useDados.ts); as notícias, de useNoticias.ts.
+import type { Retrato, TeamId } from './tipos'
 
-export type TeamId = 'che' | 'bar'
+export type { Fase, Lider, Retrato, TeamId, Torneio } from './tipos'
 
-export interface Lider {
-  nome: string
-  total: string | number | null
-  foto: string | null
-}
-
-export interface Fase {
-  f: string
-  advId: string
-  adv: string
-  casa: string // 'C' = em casa
-  pl: string | null
-  r: string | null
-  pen: string | null
-  data: string
-}
-
-export interface Torneio {
-  nome: string
-  artilheiros: Lider[]
-  assistencias: Lider[]
-  tabela: { pos: number; nome: string; jogos: number; pontos: number; id: string }[] | null
-  fases: Fase[]
-  status: string[]
-  mata: string | null // fase do mata-mata em competição que também tem tabela
-}
-
-export interface Retrato {
-  meId: number
-  advId: string
-  adv: string
-  dia: string
-  data: string
-  hora: string
-  est: string
-  ligaProx: string
-  pos: number
-  pts: number
-  jogosLiga: number
-  rec: number[]
-  nums: string[][]
-  comp: string[][]
-  artilheiro: (string | number | null)[]
-  assistente: (string | number | null)[]
-  res: string[][]
-  prox: string[][]
-  competicoes: Torneio[]
-  elenco: { numero: number | null; nome: string; posicao: string; foto: string | null }[]
-}
-
-export interface Time {
+export interface Clube {
   id: TeamId
+  meId: number // id do time na ESPN, também o nome do escudo
   nome: string
   sigla: string
   liga: string
-  retrato: Retrato
   clube: {
     nome: string
     apelido: string
@@ -74,13 +22,16 @@ export interface Time {
   }
 }
 
-export const TIMES: Record<TeamId, Time> = {
+// Um clube com os dados de jogos já carregados.
+export type Time = Clube & { retrato: Retrato }
+
+export const TIMES: Record<TeamId, Clube> = {
   che: {
     id: 'che',
+    meId: 363,
     nome: 'Chelsea',
     sigla: 'CHE',
     liga: 'Premier League',
-    retrato: retrato.che,
     clube: {
       nome: 'Chelsea Football Club',
       apelido: 'The Blues',
@@ -94,10 +45,10 @@ export const TIMES: Record<TeamId, Time> = {
   },
   bar: {
     id: 'bar',
+    meId: 83,
     nome: 'Barcelona',
     sigla: 'BAR',
     liga: 'La Liga',
-    retrato: retrato.bar,
     clube: {
       nome: 'Futbol Club Barcelona',
       apelido: 'Blaugrana',

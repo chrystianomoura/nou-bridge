@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { Time } from '../data/mock'
+import type { Clube } from '../data/mock'
 import { tomClaro } from './estilos'
 
 const UNIFORMES = [
@@ -20,7 +20,7 @@ function Chevron({ d }: { d: string }) {
   )
 }
 
-export function InfoClube({ time }: { time: Time }) {
+export function InfoClube({ time }: { time: Clube }) {
   const c = time.clube
   const [uniforme, setUniforme] = useState('casa')
   const atual = UNIFORMES.findIndex(([id]) => id === uniforme)
@@ -41,7 +41,7 @@ export function InfoClube({ time }: { time: Time }) {
       </h3>
 
       <div className="flex items-center justify-center gap-3 px-[18px] pt-1 pb-3.5 md:justify-start">
-        <img src={`/escudos/${time.retrato.meId}.png`} alt="" className="size-[52px] flex-none object-contain drop-shadow-[0_4px_10px_#0008]" />
+        <img src={`/escudos/${time.meId}.png`} alt="" className="size-[52px] flex-none object-contain drop-shadow-[0_4px_10px_#0008]" />
         <div className="min-w-0">
           <b className="block font-cond text-[clamp(17px,1.5vw,21px)] leading-[1.05] font-extrabold whitespace-nowrap uppercase italic">
             {c.nome}

@@ -1,9 +1,9 @@
 // Mostra o que o filtro de notícias aceita e descarta, com as fontes de verdade.
 // Uso: node scripts/testar-noticias.ts [arquivo.md]
-import { readFileSync, writeFileSync } from 'node:fs'
+import { writeFileSync } from 'node:fs'
+import { montar } from '../worker/espn.ts'
 import { coletar, filtrar, type TeamId } from '../worker/noticias.ts'
 
-const retrato = JSON.parse(readFileSync('src/data/retrato.json', 'utf8'))
 const agora = Date.now()
 const quando = (ms: number) =>
   new Date(ms).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
@@ -11,7 +11,7 @@ const quando = (ms: number) =>
 let saida = '# Notícias filtradas (últimos 7 dias)\n'
 for (const [time, nome] of [['che', 'Chelsea'], ['bar', 'Barcelona']] as [TeamId, string][]) {
   const { itens, falhas } = await coletar(time)
-  const jogadores = retrato[time].elenco.map((j: { nome: string }) => j.nome)
+  const jogadores = (await montar(time, {})).elenco.map((j) => j.nome)
   const { aceitas, descartadas } = filtrar(time, itens, jogadores, agora)
   saida += `\n## ${nome}: ${aceitas.length} entram, ${descartadas.length} ficam de fora\n\n`
   if (falhas.length) saida += `Fontes que falharam: ${falhas.join('; ')}\n\n`

@@ -6,7 +6,7 @@ Guia para qualquer agente (ou pessoa) que for trabalhar neste projeto. Leia inte
 
 - **O que é:** site para acompanhar tudo sobre o Chelsea e o Barcelona.
 - **Nome oficial:** `Nou Bridge`. `noubridge` é só o nome da pasta.
-- **Estado em 29/12/2026:** app em React com a tela de desktop e as abas do iPhone. As **notícias são reais** (coleta no Worker, banco D1 local); jogos, tabelas e elenco ainda são um retrato da ESPN que não se atualiza sozinho. Nada publicado. Veja "Estado do projeto".
+- **Estado em 29/12/2026:** app em React com a tela de desktop e as abas do iPhone, visual aprovado. Notícias, jogos, tabelas e elenco são reais e se atualizam (Worker e banco D1, ainda só no computador). Nada publicado. Veja "Estado do projeto".
 - **Idioma:** interface, documentação e conversa em português do Brasil.
 
 ## Como trabalhar com o dono do projeto
@@ -19,36 +19,38 @@ Guia para qualquer agente (ou pessoa) que for trabalhar neste projeto. Leia inte
 
 | Parte | Estado |
 |---|---|
-| `src/` | App em React. Lê `src/data/retrato.json` (**gerado**, não edite à mão) junto com os dados fixos dos clubes (`src/data/mock.ts`). As notícias vêm da API (`src/data/useNoticias.ts`) |
-| `worker/` | `noticias.ts` (fontes e filtro, sem dependências), `banco.ts` (D1), `index.ts` (API `/api/noticias/:time`, Cron e a rota **temporária** `/api/teste-espn`) |
-| `layouts-temporario/desktop/` | Protótipo desktop com dados reais gerados por script. Já portado para o app; **o app é a referência visual agora**, e o `real.js` daqui ainda alimenta o retrato |
+| `src/` | App em React. Jogos, tabelas e elenco vêm de `src/data/useDados.ts`; notícias, de `useNoticias.ts`; dados fixos dos clubes em `mock.ts`; o formato em `tipos.ts` |
+| `worker/` | `espn.ts` (monta jogos, tabelas e elenco) e `noticias.ts` (fontes e filtro), ambos sem dependências; `banco.ts` (D1), `index.ts` (API `/api/dados/:time` e `/api/noticias/:time`, Cron), `fotos.json` (jogador → foto) |
+| `layouts-temporario/desktop/` | Protótipo desktop com dados gerados por script. **O app é a referência visual**; o app não usa mais nada daqui |
 | `public/` | Escudos, 65 fotos de jogadores, uniformes e fotos de estádio, todos locais, cada pasta com seu arquivo de créditos |
-| `scripts/` | `gerar-dados.py` (gera o `real.js` com a ESPN), `gerar-retrato.mjs` (recorta o `real.js` para o app) e `recortar-fundo.swift` (tira fundo de fotos no macOS) |
-| Notícias | Funcionando no computador: D1 local e Cron a cada 15 min em `cloudflare.config.ts`. Não publicadas |
-| Placar ao vivo, ESPN no Worker, lido/não lido | Não começados |
+| `scripts/` | `gerar-dados.py` (só para o protótipo), `testar-noticias.ts` e `recortar-fundo.swift` (tira fundo de fotos no macOS) |
+| Atualização | Cron a cada 15 min em `cloudflare.config.ts`; a API também renova dado com mais de 15 min quando alguém pede. Não publicado |
+| Lidas | Selo "Nova" ou "Lida" na lista; abrir a notícia marca. Guardado no navegador (`src/data/useLidas.ts`), sem sincronizar entre aparelhos |
 
 Comandos: `npm run dev` (porta 5173), `npm run build` (faz o type-check), `npm run lint`.
-O app abre em `http://localhost:5173`. Para atualizar os dados dele: `python3 scripts/gerar-dados.py && node scripts/gerar-retrato.mjs`.
+O app abre em `http://localhost:5173`. Os dados se atualizam sozinhos; o D1 local guarda o último dado bom.
 `node scripts/testar-noticias.ts` mostra o que o filtro aceita e descarta, com o motivo. No computador o Cron não dispara sozinho; para forçar a coleta: `curl http://localhost:5173/cdn-cgi/local/scheduled`.
 O protótipo abre em `http://localhost:5173/layouts-temporario/desktop/index.html?t=che` (ou `?t=bar`).
 
 ## Onde paramos (29/12/2026)
 
-A `main` tem tudo, e nada foi publicado.
+Nada foi publicado. O dono **aprovou o visual**.
 
-**Feito na última rodada:**
+**Feito na última rodada** (branch `feat/dados-espn-automaticos`):
 
-- Notícias reais, filtradas, com leitura dentro do site ([PR 5](https://github.com/chrystianomoura/nou-bridge/pull/5)). Na lista, todas com a mesma altura; com poucas recentes, completa até 12.
-- iPhone ([PR 6](https://github.com/chrystianomoura/nou-bridge/pull/6)): abas reorganizadas, barra de vidro com o escudo do time, uniforme por setas, textos maiores que acompanham a largura da tela, elenco alinhado (duas cartas por vez abaixo de 360px) e dados do clube centralizados.
-- O iPhone foi ajustado e medido em 320, 375 e 390px **simulados**. Falta a confirmação do dono no Safari de um aparelho real, principalmente da barra de vidro e da barra do próprio Safari.
+- Jogos, tabelas, artilheiros e elenco vêm da ESPN pelo Worker e se atualizam sozinhos.
+- Créditos das imagens movidos para [docs/CREDITOS.md](docs/CREDITOS.md). O site não exibe créditos.
+- Rota de teste da ESPN removida.
 
-**Para onde vamos** (ordem sugerida, o dono ainda não decidiu):
+**Falta:** o dono testar tudo. Só depois se decide se publica. Na primeira publicação, medir se o Cron cabe no tempo de processamento do plano grátis e testar Trivela e Sky a partir do Worker.
 
-1. Conferir o app no iPhone de verdade e ajustar o que aparecer.
-2. Marcar o que já foi lido (notícia aberta fica apagada; primeiro no navegador, depois sincronizado com a chave do dono no D1).
-3. Publicar na Cloudflare (só com autorização). Antes: créditos visíveis das fotos de estádio e remover a rota `/api/teste-espn`. Depois: medir o tempo da coleta no plano grátis e testar Trivela e Sky a partir do Worker.
-4. Trocar o `retrato.json` pela ESPN no Worker, para jogos, tabelas e elenco se atualizarem sozinhos.
-5. Placar ao vivo (o cartão volta à aba Jogos quando existir).
+**Resultados recentes:** competição e data entre dois fios, escudos dos lados com o nome embaixo, placar no meio com "Vitória", "Empate" ou "Derrota" sob ele, e uma seta; tocar no jogo abre os gols. Escolhido após várias rodadas (`layouts-temporario/placar/`, `linha/`, `linha2/`): o dono não gostou de quadrado do V nem de + soltos.
+
+**Gols e assistências:** o + nos resultados recentes abre quem marcou e quem deu o passe (`/api/jogo/:liga/:id`, do `summary` da ESPN, só quando alguém abre; jogo completo fica guardado no D1). Em forma de tabela (minuto, escudo, gol, assistência), escolhida pelo dono entre seis opções (`layouts-temporario/gols/`) e aprovada. No Mac, o cartão de resultados mantém a altura e rola por dentro, para as notícias ao lado não se mexerem (o dono viu as alternativas e gostou assim).
+
+**Lidas:** o dono escolheu os selos "Nova" e "Lida" entre seis opções (`layouts-temporario/lidas/`). Falta ele aprovar no app.
+
+**Ainda sem decisão sobre entrar na primeira versão:** sincronizar as lidas entre aparelhos (chave do dono no D1); história, troféus e hall da fama na aba Clube.
 
 O filtro de notícias fica como está por uma ou duas semanas de uso; o dono anota o que incomodar.
 
@@ -64,11 +66,10 @@ Não reabra sem um motivo novo ou sem o dono pedir.
 | **Sem push** | É uma das dores que o projeto resolve |
 | **Sem calendário assinável (.ics)** | Foi sugerido e recusado: o site será aberto todo dia |
 | **Sem escalações** | Não há fonte gratuita confiável |
-| **Placar ao vivo está no escopo** | Decidido desde o início |
 | **Notícias são a home** | É o motivo do acesso diário |
 | **100% gratuito** | Orçamento zero. Não adicione serviço pago |
 | Design **Broadcast** (layout 2) | Escolhido entre várias opções: "rápido para entender e funciona" |
-| **Fotos oficiais dos clubes, com direitos reservados, no site** | O dono autorizou e assumiu o risco (site público de portfólio). Registrado em `public/jogadores/CREDITOS.md`. Não vale para outros tipos de download |
+| **Fotos oficiais dos clubes, com direitos reservados, no site** | O dono autorizou e assumiu o risco (site público de portfólio). Registrado em `docs/CREDITOS.md`. Não vale para outros tipos de download |
 
 ## Stack
 
@@ -83,7 +84,7 @@ Não reabra sem um motivo novo ou sem o dono pedir.
 
 1. O front fala com a API do Worker. O Worker fala com as fontes externas, com cache.
 2. Um Cron busca os RSS (por volta de cada 15 min) e grava as notícias no D1.
-3. Quando um jogo termina, o Worker processa **só aquele jogo** e grava gols e assistências. Artilheiros da temporada são uma soma no D1. Não recalcule a temporada inteira a cada execução. (Os totais por competição também vêm prontos no `roster` da ESPN, ver "O que já foi testado"; avaliar antes de construir a soma.)
+3. Jogos, tabelas e elenco são montados em `worker/espn.ts` e guardados prontos no D1. Os totais de gols e assistências vêm do `roster` da ESPN, sem processar jogo por jogo.
 4. **O lido/não lido do dono é protegido.** O site será público (portfólio): só o dono escreve esse estado no D1, com uma chave. Visitante guarda o dele no próprio navegador.
 5. **Nenhuma chave de API no front.**
 6. Se uma fonte cair, manter o último dado bom em vez de mostrar tela vazia.
@@ -115,8 +116,8 @@ Referências, ambas **protótipos estáticos, não base de código**:
 ## Dados e fotos (como foi feito)
 
 - `python3 scripts/gerar-dados.py` leva uns 45 s e reescreve `real.js` (jogos, tabelas, artilheiros, elenco completo). Os totais de gols e assistências por jogador vêm do endpoint `sports.core.api.espn.com/v2/sports/soccer/leagues/{liga}/seasons/2026/types/1/athletes/{id}/statistics/0` (só funciona fora do Worker; no app, use o `roster`, ver abaixo).
-- Fotos de jogadores: a ESPN quase não tem, então usamos as **páginas oficiais dos clubes**: fcbarcelona.com (`/en/football/first-team/players` e `/barca-b/players`; as imagens exigem `?width=600&height=600` e cabeçalhos de navegador) e chelseafc.com (`/en/teams/mens-profiles`, imagens em `img.chelseafc.com`, já sem fundo). Tratamento: `scripts/recortar-fundo.swift` e corte 240×240. Detalhes em `public/jogadores/CREDITOS.md`.
-- Uniformes 2026/27: Nike e loja oficial do Barça, ver `public/uniformes/LEIA-ME.md`. Estádios: Wikimedia Commons (CC BY-SA), ver `public/estadios/CREDITOS.md`. **O nome do autor ainda precisa aparecer no site.**
+- Fotos de jogadores: a ESPN quase não tem, então usamos as **páginas oficiais dos clubes**: fcbarcelona.com (`/en/football/first-team/players` e `/barca-b/players`; as imagens exigem `?width=600&height=600` e cabeçalhos de navegador) e chelseafc.com (`/en/teams/mens-profiles`, imagens em `img.chelseafc.com`, já sem fundo). Tratamento: `scripts/recortar-fundo.swift` e corte 240×240. Detalhes em `docs/CREDITOS.md`.
+- Uniformes 2026/27: Nike e loja oficial do Barça. Estádios: Wikimedia Commons (CC BY-SA). Origem e autores em [docs/CREDITOS.md](docs/CREDITOS.md). Por decisão do dono, **o site não exibe créditos**.
 - Dados do clube conferidos em 21/12/2026: Chelsea, presidente **Jason Gannon** ("President of Chelsea FC" no site oficial; o cargo de chairman está vago), técnico Xabi Alonso. Barça: presidente Joan Laporta, técnico Hansi Flick.
 - Outras APIs de esporte gratuitas foram varridas à procura de fotos oficiais: nenhuma entrega (ESPN 3/30 Chelsea e 0/35 Barça; TheSportsDB só recortes de comunidade; Sofascore bloqueia; API-Football tem 100 req/dia).
 
@@ -153,10 +154,10 @@ O que se sabe:
 - Gol contra não é atribuído a jogador do time, então a soma dos artilheiros pode ser menor que o total de gols.
 - Tabela existe para `eng.1`, `esp.1` e `uefa.champions`. Copas (mata-mata) voltaram sem tabela.
 - Elenco vem com número e posição. **Foto quase nunca vem** (3 de 30 no Chelsea, 0 de 35 no Barça).
-- Ao vivo: o relógio avançou normalmente num jogo acompanhado por 4 minutos. **Atraso na atualização do placar após um gol não foi medido.**
 - Responde com `Access-Control-Allow-Origin: *`.
-- **Responde a um Cloudflare Worker** (testado em 28/12/2026, datacenter GRU): jogos passados e futuros, placares do dia, `summary` com os lances de gol, elenco e tabelas de `eng.1` e `esp.1`. Não testado: copas, Champions e placar durante um jogo ao vivo.
+- **Responde a um Cloudflare Worker** (testado em 28/12/2026, datacenter GRU): jogos passados e futuros, placares do dia, `summary` com os lances de gol, elenco e tabelas de `eng.1` e `esp.1`.
 - **`sports.core.api.espn.com` é bloqueado no Worker** (403, mesmo com User-Agent de navegador), embora responda no Mac. Não use esse endereço no app.
+- **`worker/espn.ts` faz cerca de 14 pedidos por time** (28 no Cron, mais 14 das notícias; o plano grátis permite 50 por execução). Ao acrescentar fonte ou competição, refaça a conta.
 - **Totais de gols e assistências por jogador: use o `roster`** (`athletes[].statistics.splits.categories[].stats[]`, campos `totalGoals` e `goalAssists`), uma chamada por time e competição. Em 28/12/2026 bateu com o `sports.core` em todos os jogadores de `eng.1` (Chelsea) e de `esp.1` e `uefa.champions` (Barça). Nas copas não foi comparado. Alguns jogadores vêm sem estatística.
 
 ### Outras fontes
@@ -191,11 +192,8 @@ O que se sabe:
 ## Problemas em aberto
 
 - **Qualidade do feed** é o ponto mais importante do produto. Há um primeiro filtro (acima); o dono vai usar por uma ou duas semanas antes de refinar.
-- Créditos visíveis no site (autores das fotos de estádio, CC BY-SA).
-- Testar no Safari do iPhone de verdade (só foi conferido em largura simulada).
-- O estado lido/não lido ainda não existe no app.
+- As lidas não sincronizam entre aparelhos: cada navegador guarda as suas.
 - A campanha na aba Jogos (e no Mac) é sempre a da liga, mesmo quando o próximo jogo é de copa ou Champions.
 - A tradução de "Knockout Round Playoffs" (repescagem da Champions) no `gerar-dados.py` não foi confirmada com a ESPN.
 - Na primeira publicação, medir se a coleta cabe no tempo de processamento do plano grátis; se não, dividir por time.
-- Trocar o `retrato.json` pela camada da ESPN no Worker.
 - Uniformes são cadastro manual, uma vez por temporada.

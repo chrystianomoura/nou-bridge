@@ -1,6 +1,8 @@
 // Guarda no D1 tudo o que as fontes publicaram. O filtro roda na leitura,
 // então mudar uma regra vale também para o que já foi guardado.
-import retrato from '../src/data/retrato.json'
+import type { GolsDoJogo, Retrato } from '../src/data/tipos'
+import { golsDoJogo, montar } from './espn'
+import fotos from './fotos.json'
 import { coletar, DIAS, DIAS_MAXIMO, filtrar, MINIMO, porPreferencia, TRECHO, type Noticia, type TeamId } from './noticias'
 
 const DIA = 86400_000
@@ -14,6 +16,8 @@ async function preparar(db: D1Database) {
          publicada INTEGER NOT NULL, corpo TEXT NOT NULL, PRIMARY KEY (time, link))`,
     ),
     db.prepare('CREATE TABLE IF NOT EXISTS coletas (time TEXT PRIMARY KEY, quando INTEGER NOT NULL)'),
+    db.prepare('CREATE TABLE IF NOT EXISTS dados (time TEXT PRIMARY KEY, quando INTEGER NOT NULL, json TEXT NOT NULL)'),
+    db.prepare('CREATE TABLE IF NOT EXISTS gols (jogo TEXT PRIMARY KEY, json TEXT NOT NULL)'),
   ])
 }
 
@@ -51,7 +55,8 @@ export async function ler(db: D1Database, time: TeamId) {
     .bind(time)
     .all<Omit<Noticia, 'tambemEm'>>()
   const itens = results.map((n) => ({ ...n, tambemEm: [] }))
-  const jogadores = retrato[time].elenco.map((j) => j.nome)
+  // Os nomes do elenco ajudam o filtro a reconhecer notícias sobre o time.
+  const jogadores = (await lerDados(db, time))?.retrato.elenco.map((j) => j.nome) ?? []
   const agora = Date.now()
   const { aceitas } = filtrar(time, porPreferencia(time, itens), jogadores, agora, DIAS_MAXIMO)
   // aceitas vem da mais nova para a mais velha: entram todas as recentes e, se forem poucas, as anteriores.
@@ -64,4 +69,33 @@ export async function ler(db: D1Database, time: TeamId) {
     // Se foi cortado, termina numa palavra inteira.
     trecho: corpo.length < TRECHO ? corpo : `${corpo.slice(0, corpo.lastIndexOf(' '))}…`,
   }))
+}
+
+export async function lerDados(db: D1Database, time: TeamId): Promise<{ retrato: Retrato; quando: number } | null> {
+  await preparar(db)
+  const linha = await db.prepare('SELECT quando, json FROM dados WHERE time = ?').bind(time).first<{ quando: number; json: string }>()
+  return linha && { quando: linha.quando, retrato: JSON.parse(linha.json) as Retrato }
+}
+
+// Só grava se a ESPN respondeu tudo: numa falha, fica o último dado bom.
+export async function atualizarDados(db: D1Database, time: TeamId): Promise<Retrato> {
+  await preparar(db)
+  const retrato = await montar(time, fotos)
+  await db
+    .prepare('INSERT OR REPLACE INTO dados (time, quando, json) VALUES (?, ?, ?)')
+    .bind(time, Date.now(), JSON.stringify(retrato))
+    .run()
+  return retrato
+}
+
+// Jogo encerrado não muda: guarda na primeira consulta, desde que a lista esteja completa.
+export async function lerGols(db: D1Database, codigo: string, id: string): Promise<GolsDoJogo | null> {
+  await preparar(db)
+  const guardado = await db.prepare('SELECT json FROM gols WHERE jogo = ?').bind(id).first<string>('json')
+  if (guardado) return JSON.parse(guardado) as GolsDoJogo
+  const gols = await golsDoJogo(codigo, id)
+  if (gols?.completo) {
+    await db.prepare('INSERT OR REPLACE INTO gols (jogo, json) VALUES (?, ?)').bind(id, JSON.stringify(gols)).run()
+  }
+  return gols
 }
