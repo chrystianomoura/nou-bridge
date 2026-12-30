@@ -43,6 +43,9 @@ const FASES: Record<string, string> = {
   'Knockout Round Playoffs': 'Repescagem',
 }
 
+// Nome que a ESPN dá à fase de pontos corridos da Champions.
+const PRIMEIRA_FASE = 'League Phase'
+
 const POSICOES: Record<string, string> = {
   G: 'Goleiro', D: 'Defensor', CD: 'Zagueiro', 'CD-L': 'Zagueiro', 'CD-R': 'Zagueiro',
   LB: 'Lateral', RB: 'Lateral', LWB: 'Lateral', RWB: 'Lateral', DM: 'Volante',
@@ -59,14 +62,18 @@ interface Equipe { id: string; displayName: string; shortDisplayName?: string }
 interface Competidor {
   homeAway: string
   team: Equipe
+  winner?: boolean
+  advance?: boolean | null // quem passou no confronto (na volta, vale o agregado)
   score?: { value: number; shootoutScore?: number }
 }
 interface Evento {
   id: string
   date: string
+  timeValid?: boolean // false: a ESPN ainda não confirmou a hora
   seasonType?: { name?: string }
   competitions: {
     status: { type: { completed: boolean } }
+    leg?: { value: number } // 1 = ida, 2 = volta
     venue?: { fullName?: string }
     competitors: Competidor[]
   }[]
@@ -116,6 +123,8 @@ const fase = (evento: Evento) => {
 interface Jogo extends Fase {
   id: string
   quando: string
+  avancou?: boolean | null
+  ida: boolean
 }
 
 function encerrado(evento: Evento, meId: string): Jogo {
@@ -138,7 +147,22 @@ function encerrado(evento: Evento, meId: string): Jogo {
     casa,
     id: evento.id,
     quando: evento.date,
+    avancou: eu.advance,
+    ida: evento.competitions[0].leg?.value === 1,
   }
+}
+
+// Como o meu time está num mata-mata: [situação, fase].
+function situacao(ultimo: Jogo | undefined, prox: Evento | undefined): string[] {
+  if (prox) return ['Em disputa', fase(prox)]
+  if (!ultimo) return ['Em disputa', 'A definir']
+  const { f, r, avancou, ida } = ultimo
+  // A ESPN nem sempre diz quem passou: aí vale o resultado do jogo (pênaltis incluídos).
+  const passou = avancou ?? (r === 'E' ? null : r === 'V')
+  if (f === 'Final') return [passou === false ? 'Vice-campeão' : passou ? 'Campeão' : 'Em disputa', f]
+  // Só a ida foi jogada: nada está decidido.
+  if (ida || passou === null) return ['Em disputa', f]
+  return [passou ? 'Classificado' : 'Eliminado', f]
 }
 
 interface Totais {
@@ -226,32 +250,32 @@ export async function montar(time: TeamId, fotos: Record<string, string>): Promi
       mata: null,
     }
     const prox = c.proximos[0]
-    if (tabela) {
-      // No mata-mata da Champions, a posição da primeira fase deixa de valer.
-      if (c.tipo === 'ucl' && prox && fase(prox) !== 'League Phase') torneio.mata = fase(prox)
-      comp.push([c.nome, torneio.mata ?? `${minha?.pos ?? '–'}º lugar`, 'Em disputa'])
+    // Na Champions, o mata-mata é tudo o que vem depois da primeira fase.
+    const eliminatorios = tabela ? c.jogos.filter((j) => c.tipo === 'ucl' && j.f !== PRIMEIRA_FASE) : c.jogos
+    const proxEliminatorio = prox && !(tabela && fase(prox) === PRIMEIRA_FASE) ? prox : undefined
+    if (tabela && !(c.tipo === 'ucl' && (eliminatorios.length || proxEliminatorio))) {
+      // Do 25º para baixo, a primeira fase da Champions é o fim da linha.
+      const fora = c.tipo === 'ucl' && !prox && c.jogos.length >= 8 && (minha?.pos ?? 0) > 24
+      comp.push([c.nome, `${minha?.pos ?? '–'}º lugar`, fora ? 'Eliminado' : 'Em disputa'])
     } else {
-      torneio.fases = c.jogos.map(({ f, advId, adv, casa, pl, r, pen, data }) => ({ f, advId, adv, casa, pl, r, pen, data }))
-      if (prox) {
-        const { outro, casa } = lados(prox, meId)
-        const q = brasilia(prox.date)
+      torneio.fases = eliminatorios.map(({ f, advId, adv, casa, pl, r, pen, data }) => ({ f, advId, adv, casa, pl, r, pen, data }))
+      if (proxEliminatorio) {
+        const { outro, casa } = lados(proxEliminatorio, meId)
+        const q = brasilia(proxEliminatorio.date)
         torneio.fases.push({
-          f: fase(prox),
+          f: fase(proxEliminatorio),
           advId: outro.team.id,
           adv: nomeCurto(outro.team),
           pl: null,
           r: null,
           pen: null,
-          data: `${q.dia} ${q.data} · ${q.hora}`,
+          data: `${q.dia} ${q.data} · ${proxEliminatorio.timeValid === false ? 'hora a definir' : q.hora}`,
           casa,
         })
       }
-      const ultimo = c.jogos.at(-1)
-      torneio.status = prox
-        ? ['Em disputa', fase(prox)]
-        : ultimo
-          ? [ultimo.r === 'D' ? 'Eliminado' : 'Encerrada', ultimo.f]
-          : ['Em disputa', 'A definir']
+      torneio.status = situacao(eliminatorios.at(-1), proxEliminatorio)
+      // Com tabela (Champions), a posição da primeira fase deixa de valer: o que vale é a fase.
+      if (tabela) torneio.mata = torneio.status[1]
       comp.push([c.nome, torneio.status[1], torneio.status[0]])
     }
     competicoes.push(torneio)
@@ -280,12 +304,15 @@ export async function montar(time: TeamId, fotos: Record<string, string>): Promi
     .slice(0, 3)
     .map(({ evento, liga }) => {
       const { outro, casa } = lados(evento, meId)
+      const { dia, data, hora } = brasilia(evento.date)
       return {
         advId: outro.team.id,
         adv: nomeCurto(outro.team),
         casa,
         liga,
-        ...brasilia(evento.date),
+        dia,
+        data,
+        hora: evento.timeValid === false ? null : hora,
         est: evento.competitions[0].venue?.fullName ?? null,
       }
     })
@@ -321,7 +348,6 @@ export async function montar(time: TeamId, fotos: Record<string, string>): Promi
   }
 }
 
-export const LIGAS = new Set(Object.values(TIMES).flatMap((t) => t.comps.map(([, codigo]) => codigo)))
 
 interface Resumo {
   header?: { competitions: { competitors: { id: string; homeAway: string; score?: string }[] }[] }

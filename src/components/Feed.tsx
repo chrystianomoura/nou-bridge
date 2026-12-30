@@ -1,14 +1,11 @@
-import { useState } from 'react'
 import type { TeamId } from '../data/mock'
 import { useLidas } from '../data/useLidas'
 import { haQuanto, useNoticias, type Noticia } from '../data/useNoticias'
 import { tomClaro } from './estilos'
-import { Leitor } from './Leitor'
 import { Ponto } from './Ponto'
 
-export function Feed({ time }: { time: TeamId }) {
+export function Feed({ time, onAbrir }: { time: TeamId; onAbrir: (n: Noticia) => void }) {
   const { data: noticias = [], isPending, isError } = useNoticias(time)
-  const [aberta, setAberta] = useState<Noticia | null>(null)
   const [lidas, marcarLida] = useLidas()
   // Com notícias na tela, uma falha na atualização não as apaga.
   const aviso = noticias.length
@@ -32,7 +29,7 @@ export function Feed({ time }: { time: TeamId }) {
             key={n.link}
             onClick={() => {
               marcarLida(n.link)
-              setAberta(n)
+              onAbrir(n)
             }}
             className="flex cursor-pointer flex-[1_0_auto] flex-col justify-center border-b border-white/7 py-5 text-center last:border-b-0 hover:bg-white/4 md:px-5"
           >
@@ -49,7 +46,6 @@ export function Feed({ time }: { time: TeamId }) {
           </button>
         ))}
       </div>
-      {aberta && <Leitor noticia={aberta} onFechar={() => setAberta(null)} />}
     </section>
   )
 }

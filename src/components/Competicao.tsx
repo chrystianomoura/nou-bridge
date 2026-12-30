@@ -15,6 +15,8 @@ export function Competicao({ time }: { time: Time }) {
   const [i, setI] = useState(0)
   const c = torneios[i] ?? torneios[0]
   const trocar = (n: number) => setI((i + n + torneios.length) % torneios.length)
+  // Entressafra: sem competição com jogos, o cartão não aparece.
+  if (!c) return null
 
   return (
     <section className="self-start overflow-hidden rounded-[14px] border border-white/8 bg-panel xl:self-stretch">
@@ -32,8 +34,19 @@ export function Competicao({ time }: { time: Time }) {
       </div>
 
       <div className="px-4 pt-4 pb-3">
-        <h4 className={titulo}>{c.tabela ? 'Classificação' : 'Chaveamento'}</h4>
-        {c.tabela ? <Tabela key={c.nome} linhas={c.tabela} meu={time.nome} /> : <Chaveamento torneio={c} time={time} />}
+        {/* Champions no mata-mata mostra os confrontos e, abaixo, a tabela da primeira fase. */}
+        {(!c.tabela || c.mata) && (
+          <>
+            <h4 className={titulo}>Chaveamento</h4>
+            <Chaveamento torneio={c} time={time} />
+          </>
+        )}
+        {c.tabela && (
+          <>
+            <h4 className={`${titulo} ${c.mata ? 'mt-4' : ''}`}>Classificação</h4>
+            <Tabela key={c.nome} linhas={c.tabela} meu={time.nome} />
+          </>
+        )}
       </div>
       <Lideres titulo="Artilheiros" lista={c.artilheiros} vazio="Ainda sem gols" />
       <Lideres titulo="Assistências" lista={c.assistencias} vazio="Ainda sem assistências" />
@@ -95,6 +108,9 @@ function Tabela({ linhas, meu }: { linhas: NonNullable<Torneio['tabela']>; meu: 
 function Chaveamento({ torneio, time }: { torneio: Torneio; time: Time }) {
   const [estado, fase] = torneio.status
   const eliminado = estado === 'Eliminado'
+  // "na semifinal", "nas quartas de final", "nos 16 avos de final".
+  const em = /^(Oitavas|Quartas)/.test(fase) ? 'nas' : fase?.startsWith('16') ? 'nos' : 'na'
+  const bom = estado === 'Em disputa' || estado === 'Classificado' || estado === 'Campeão'
   return (
     <div className="flex flex-col gap-2.5 px-0.5 py-1">
       {torneio.fases.map((f) => (
@@ -102,10 +118,10 @@ function Chaveamento({ torneio, time }: { torneio: Torneio; time: Time }) {
       ))}
       <span
         className={`self-center rounded-full px-4 py-1.5 text-[13px] font-bold tracking-[.06em] uppercase ${
-          eliminado ? 'bg-[#ef4444]/15 text-[#f87171]' : estado === 'Em disputa' ? 'bg-[#22c55e]/15 text-[#4ade80]' : 'bg-white/8'
+          eliminado ? 'bg-[#ef4444]/15 text-[#f87171]' : bom ? 'bg-[#22c55e]/15 text-[#4ade80]' : 'bg-white/8'
         }`}
       >
-        {eliminado ? `Eliminado nas ${fase.toLowerCase()}` : estado}
+        {eliminado ? `Eliminado ${em} ${fase.toLowerCase()}` : estado}
       </span>
     </div>
   )

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nou Bridge</title>
+<link rel="icon" id="fav" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080a14;color:#fff;font:15px -apple-system,sans-serif;padding:24px 14px 60px}
+h1{text-align:center;font-size:22px;margin:0 0 4px}
+p{text-align:center;color:#ffffffa8;margin:0 auto 22px;max-width:440px}
+main{display:grid;gap:14px;max-width:900px;margin:auto;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.c{border:2px solid #ffffff18;background:#111524;border-radius:16px;padding:16px;cursor:pointer;text-align:center;color:inherit;font:inherit}
+.c[aria-pressed=true]{border-color:#fff}
+.c>svg{width:128px;height:128px}
+.c h2{font-size:16px;margin:10px 0 2px}
+.c p{font-size:13px;margin:0 0 12px;min-height:34px}
+.abas{display:grid;gap:6px}
+.aba{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:9px 9px 0 0;font-size:12px}
+.aba svg{width:16px;height:16px}
+.clara{background:#e9eaee;color:#222}.escura{background:#2a2d36}
+.peq{display:flex;justify-content:center;align-items:end;gap:18px;margin-top:12px}
+.peq svg:first-child{width:32px;height:32px}
+.peq svg:last-child{width:60px;height:60px}
+</style>
+</head>
+<body>
+<h1>Favicon do Nou Bridge</h1>
+<p>Toque numa opção para vê-la na aba do navegador. Embaixo de cada uma: aba clara, aba escura, 32 px e o tamanho de atalho no iPhone.</p>
+<main></main>
+<script>
+const AZUL = '#1f5bff', GRENA = '#c8105a', NOITE = '#0a0f1f'
+const svg = (corpo) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${corpo}</svg>`
+const fundo = (cor) => `<rect width="64" height="64" rx="14" fill="${cor}"/>`
+// Quadrado arredondado em duas metades: grená à esquerda, azul à direita (como no cabeçalho).
+const metades = `<path d="M14 0h18v64H14C6.3 64 0 57.7 0 50V14C0 6.3 6.3 0 14 0z" fill="${GRENA}"/><path d="M32 0h18c7.7 0 14 6.3 14 14v36c0 7.700-6.300 14-14 14H32z" fill="${AZUL}"/>`
+
+const OPCOES = [
+  ['O arco', 'Uma ponte de um arco só, ligando as duas cores.',
+    metades + `<path fill="#fff" d="M7 19h50v8H7zM10 27h44v23h-9c0-8-5.800-14-13-14s-13 6-13 14h-9z"/>`],
+  ['N e B', 'As iniciais, inclinadas como os títulos do site.',
+    metades + `<g transform="translate(6.500 0) skewX(-10)" fill="none" stroke="#fff" stroke-width="6.500" stroke-linejoin="round"><path d="M10 48V17l15 31V17"/><path d="M37 17v31h8a8 8 0 0 0 0-16h-8h7a7.500 7.500 0 0 0 0-15z"/></g>`],
+  ['Bola na ponte', 'A bola atravessando de um lado para o outro.',
+    metades + `<path d="M5 52C18 30 46 30 59 52" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="32" cy="21" r="12" fill="#fff"/><path fill="${NOITE}" d="M32 15.500l5.200 3.800-2 6.100h-6.400l-2-6.100z"/>`],
+  ['Ponte suspensa', 'Duas torres, uma de cada cor, e o cabo entre elas.',
+    fundo(NOITE) + `<path d="M4 37Q11 34 18 14Q32 52 46 14Q53 34 60 37" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="11" width="8" height="43" rx="2" fill="${GRENA}"/><rect x="42" y="11" width="8" height="43" rx="2" fill="${AZUL}"/><rect x="4" y="40" width="56" height="7" rx="2" fill="#fff"/>`],
+  ['O encontro', 'Cada clube traz metade do arco; os dois se juntam no meio.',
+    fundo('#fff') + `<path d="M11 52V39c0-13 9-23 21-23" fill="none" stroke="${GRENA}" stroke-width="11"/><path d="M53 52V39c0-13-9-23-21-23" fill="none" stroke="${AZUL}" stroke-width="11"/>`],
+  ['n de ponte', 'A letra n vira o arco da ponte, e o ponto é a bola.',
+    fundo(NOITE) + `<path d="M16 50V16" stroke="${GRENA}" stroke-width="11" stroke-linecap="round" fill="none"/><path d="M16 31c4-12 26-14 26 4v15" stroke="${AZUL}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="50" cy="15" r="7" fill="#fff"/>`],
+]
+
+const main = document.querySelector('main')
+function escolher(i) {
+  document.getElementById('fav').href = 'data:image/svg+xml,' + encodeURIComponent(svg(OPCOES[i][2]))
+  document.querySelectorAll('.c').forEach((c, n) => c.setAttribute('aria-pressed', n === i))
+  document.title = `${i + 1}. ${OPCOES[i][0]} · Nou Bridge`
+}
+OPCOES.forEach(([nome, texto, corpo], i) => {
+  const s = svg(corpo)
+  const b = document.createElement('button')
+  b.className = 'c'
+  b.innerHTML = `${s}<h2>${i + 1}. ${nome}</h2><p>${texto}</p><div class="abas"><div class="aba clara">${s}Nou Bridge</div><div class="aba escura">${s}Nou Bridge</div></div><div class="peq">${s}${s}</div>`
+  b.onclick = () => escolher(i)
+  main.append(b)
+})
+escolher(0)
+</script>
+</body>
+</html>

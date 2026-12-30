@@ -72,7 +72,7 @@ export function ProximosJogos({ time }: { time: Time }) {
           <p className={nomeJogo}>
             {casa === 'C' ? `${time.nome} x ${adv}` : `${adv} x ${time.nome}`}
           </p>
-          <ComPontos partes={[liga, `${dia} ${data}`, hora]} className={`mt-1.5 justify-center ${secundario}`} />
+          <ComPontos partes={[liga, `${dia} ${data}`, hora ?? 'Hora a definir']} className={`mt-1.5 justify-center ${secundario}`} />
         </div>
       ))}
     </Cartao>
@@ -181,6 +181,8 @@ function Lado({ id, nome }: { id: number | string; nome: string }) {
 
 const ETIQUETA: Record<string, string> = {
   'Em disputa': 'bg-[#22c55e]/22 text-[#4ade80]',
+  Classificado: 'bg-[#22c55e]/22 text-[#4ade80]',
+  Campeão: 'bg-[#fbbf24]/22 text-[#fbbf24]',
   Eliminado: 'bg-[#ef4444]/22 text-[#f87171]',
 }
 
