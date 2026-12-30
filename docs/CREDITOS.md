@@ -38,7 +38,7 @@ Quando o elenco mudar, baixe a foto nova na página oficial, aplique o mesmo tra
 
 ## Uniformes 2026/27
 
-fotos oficiais de produto da Nike (todas de frente; titular e terceira do Barça são recortes do corpo inteiro) (nike.com), baixadas em 21/12/2026.
+Fotos oficiais de produto, baixadas em 21/12/2026: cinco da Nike (nike.com) e a reserva do Barça da loja oficial do clube. As do Barça titular e terceiro são recortes do corpo inteiro.
 A temporada foi conferida pelo nome do produto na página de origem ("2026-27") e pelo desenho da camisa.
 
 | Arquivo | Uniforme | Página de origem |

@@ -1,6 +1,6 @@
 # Testes da primeira versão
 
-Rodada de 30/12/2026, sobre a `main` (PR 8), no Mac. O iPhone foi **simulado** no navegador. Nada foi publicado.
+Rodada de 30/12/2026, no Mac. A tabela abaixo foi feita sobre o PR 8; o que mudou depois está no fim. O iPhone foi **simulado** no navegador. Nada foi publicado.
 
 ## O que passou
 
@@ -16,7 +16,7 @@ Rodada de 30/12/2026, sobre a `main` (PR 8), no Mac. O iPhone foi **simulado** n
 | Notícias | Abrir, fechar (X e Esc), selo "Lida" | Passou. O selo continua depois de recarregar |
 | Time escolhido | Recarregar a página | Continua o mesmo |
 | Uniforme e elenco | Setas | Passou |
-| ESPN falhando | Falha simulada no Worker (500, 503 e 404) | A coleta dá erro em vez de gravar dado pela metade; as notícias seguem saindo |
+| ESPN falhando | Falha simulada no Worker (500, 503 e 404) | Com 500 ou 503, ou sem a tabela da liga, nada é gravado pela metade. Um 404 numa copa conta como "sem dados" e a coleta segue. As notícias continuam saindo |
 | Sem nenhum dado | API respondendo 503 no navegador | Aparece "Não foi possível carregar os dados" com "Tentar de novo", que recupera. As notícias continuam |
 
 ## Contagem de pedidos externos
@@ -49,3 +49,19 @@ Revisão do código em 30/12/2026 (não é um teste de invasão). Sem chaves ou 
 | Cabeçalhos em `public/_headers` e na API | Versão de produção no navegador | Sem bloqueio indevido: fontes, escudos, gols e notícias funcionam |
 
 Depois de publicar, conferir os cabeçalhos no endereço real.
+
+## Auditoria e correções (PR 9)
+
+A rodada acima não pegou estes problemas; a auditoria do mesmo dia pegou.
+
+| Correção | Como foi testada |
+|---|---|
+| Girar o aparelho com uma notícia aberta não trava mais a página | Tamanhos de iPhone emulados |
+| Horário não confirmado aparece como "a definir" | Dados simulados; os próximos jogos reais já têm hora |
+| Sem os dados dos jogos, as notícias continuam no Mac | Falha simulada |
+| Sem competições ou com o armazenamento bloqueado, o site abre | Simulado no navegador |
+| Banco vazio não mostra "nenhuma notícia" | Worker com banco em memória |
+| Status das copas e da Champions | 13 casos com jogos reais de temporadas passadas |
+| Mata-mata da Champions na tela | Dados simulados, tamanho de iPhone |
+
+O que continua em aberto está em "Problemas em aberto" no [AGENTS.md](../AGENTS.md).
